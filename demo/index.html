@@ -438,6 +438,54 @@ a.course-node:hover { background: var(--paper-2); }
 .course-fb.no { background: var(--gold-soft); color: var(--ink); border-left: 4px solid var(--gold); }
 .course-fb b { display: block; margin-bottom: 2px; }
 .course-fb .ans { display: block; margin-top: 6px; font-weight: 600; }
+.cs-article { margin: 4px 0 14px; line-height: 1.6; }
+.cs-h { font-family: var(--serif); font-size: 1.25rem; margin: 22px 0 6px; line-height: 1.2; }
+.cs-p { margin: 0 0 10px; }
+.cs-list, .cs-steps { margin: 0 0 12px; padding-left: 1.25rem; }
+.cs-list li, .cs-steps li { margin: 0 0 5px; }
+.cs-callout { margin: 12px 0; padding: 11px 14px; border-radius: 10px; background: var(--paper-2); border-left: 4px solid var(--line-2); }
+.cs-callout.dica { background: var(--wine-soft); border-left-color: var(--wine); }
+.cs-callout.atencao { background: var(--gold-soft); border-left-color: var(--gold); }
+.cs-callout.curiosidade { background: var(--hit-soft); border-left-color: var(--hit); }
+.cs-callout b { margin-right: 4px; }
+.cs-table-wrap { overflow-x: auto; margin: 10px 0 4px; }
+.cs-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.cs-table th, .cs-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+.cs-table th { font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.cs-cap { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+.cs-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.cs-col { background: var(--paper-2); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+.cs-col-t { font-weight: 700; margin-bottom: 4px; color: var(--wine); }
+.cs-pairs { display: grid; gap: 10px; margin: 12px 0; }
+.cs-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; background: var(--paper-2); border-radius: 10px; padding: 10px 12px; }
+.cs-pair-dish { font-weight: 600; }
+.cs-pair-arrow { color: var(--gold); font-weight: 700; }
+.cs-pair-wine { color: var(--wine); font-weight: 600; text-align: right; }
+.cs-pair-why { grid-column: 1 / -1; font-size: .86rem; color: var(--muted); }
+.cs-gloss { margin: 10px 0; }
+.cs-gloss dt { font-weight: 700; margin-top: 8px; }
+.cs-gloss dd { margin: 0 0 4px; }
+.cs-chart { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper); }
+.cs-chart-t { font-weight: 700; margin-bottom: 10px; }
+.cs-bar { display: grid; grid-template-columns: minmax(70px, 28%) 1fr auto; gap: 10px; align-items: center; margin: 7px 0; font-size: .9rem; }
+.cs-bar-track { background: var(--paper-2); border-radius: 6px; height: 14px; overflow: hidden; }
+.cs-bar-fill { background: var(--wine); height: 100%; border-radius: 6px; }
+.cs-bar-v { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+.cs-scale { position: relative; height: 58px; margin: 6px 8px 0; }
+.cs-scale-track { position: absolute; left: 0; right: 0; top: 22px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--gold-soft), var(--wine-soft), var(--wine)); }
+.cs-mark { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: 84px; }
+.cs-mark-l { font-size: .74rem; text-align: center; line-height: 1.15; order: -1; margin-bottom: 4px; min-height: 2.3em; display: flex; align-items: flex-end; }
+.cs-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--wine); border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--wine); margin-top: -1px; }
+.cs-scale-ends { display: flex; justify-content: space-between; font-size: .76rem; color: var(--muted); }
+.cs-fig { margin: 14px 0; }
+.cs-fig img, .cs-fig video { width: 100%; max-height: 380px; object-fit: cover; border-radius: 12px; display: block; background: var(--paper-2); }
+.cs-fig figcaption { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+.cs-credit { display: block; font-size: .74rem; opacity: .85; }
+.cs-map { border-radius: 10px; overflow: hidden; border: 1px solid var(--line-2); }
+.cs-legend { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--muted); }
+.cs-legend b { color: var(--ink); }
+.cs-reread { margin-top: 12px; max-height: 70vh; overflow-y: auto; }
+@media (max-width: 520px) { .cs-compare { grid-template-columns: 1fr; } .cs-pair { grid-template-columns: 1fr; } .cs-pair-arrow { display: none; } .cs-pair-wine { text-align: left; } }
 .course-cheer { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; background: var(--wine-soft); line-height: 1.5; text-align: left; }
 
 /* Busca ao escolher de uma lista */
@@ -23670,7 +23718,7 @@ var Course = (function () {
         var status = done ? 'done' : (prev ? 'open' : 'locked');
         if (done) doneCount++;
         prev = done;
-        return { id: l.id, title: l.title, level: l.level, questions: l.questions.length, status: status, best_score: p ? p.best_score : null };
+        return { id: l.id, title: l.title, level: l.level, questions: l.questions.length, study: CourseKit.studyFor(l.id).length > 0, status: status, best_score: p ? p.best_score : null };
       });
       var allDone = doneCount === u.lessons.length;
       var wrongInUnit = reviews.filter(function (r) { return r.question_id.indexOf(u.lessons[0].id.split('-')[0] + '-') === 0; }).length;
@@ -23686,7 +23734,7 @@ var Course = (function () {
     if (!f) throw new Error('Lição não encontrada.');
     var prog = Util.indexBy(Repo.all('course_progress'), 'lesson_id');
     if (f.index > 0 && !(prog[f.unit.lessons[f.index - 1].id] || {}).completed_day) throw new Error('Conclua a lição anterior primeiro.');
-    return { id: f.lesson.id, title: f.lesson.title, unit: f.unit.title, level: f.lesson.level, tip: f.lesson.tip, href: regionHref_(f.unit), questions: f.lesson.questions };
+    return { id: f.lesson.id, title: f.lesson.title, unit: f.unit.title, level: f.lesson.level, tip: f.lesson.tip, study: CourseKit.studyFor(f.lesson.id), href: regionHref_(f.unit), questions: f.lesson.questions };
   }
 
   /** Desafio da unidade: 10 perguntas, dando prioridade às que você errou. */
@@ -23799,6 +23847,10 @@ var CourseKit = {
     units.forEach(function (u) { u.lessons.forEach(function (l) { l.unit = u.id; l.questions.forEach(function (q, i) { q.id = l.id + '-' + (i + 1); }); }); });
     return units;
   },
+  /** Conteúdo de estudo (parte que ensina) por lição: CourseKit.study({ 'cer-1': [bloco, ...] }). Tipos de bloco: ver client/course_study.html. */
+  _study: {},
+  study: function (map) { Object.keys(map).forEach(function (k) { CourseKit._study[k] = map[k]; }); },
+  studyFor: function (id) { return CourseKit._study[id] || []; },
   add: function (units) { Array.prototype.push.apply(COURSE_UNITS, CourseKit.finalize(units)); }
 };
 
@@ -24009,23 +24061,23 @@ var Audit = (function () {
     { id: 'queijos-vinhos', title: 'Queijos e vinhos', country: 'Harmonização',
       lessons: [
         { id: 'que-1', title: 'Frescos e massa filada', level: 'medio',
-          tip: 'Queijos frescos têm sabor suave e pedem brancos leves de acidez moderada. Nos de massa filada, a massa é mergulhada em água quente depois de separar o soro, o que a deixa elástica; combinam com brancos não intensos.',
+          tip: 'Queijos frescos têm sabor suave e pedem brancos leves e frescos. Nos de massa filada, a massa é mergulhada em água quente depois de separar o soro, o que a deixa elástica; combinam com brancos não intensos.',
           questions: [
-            mc('Que tipo de vinho combina com queijos frescos, como ricota e mascarpone?', 'Branco leve, de acidez moderada', ['Tinto muito tânico e encorpado', 'Fortificado doce', 'Tinto longamente envelhecido em barrica'], 'Os queijos frescos têm sabores suaves e delicados e pedem brancos de corpo leve e acidez moderada.'),
+            mc('Que tipo de vinho combina com queijos frescos, como ricota e mascarpone?', 'Branco leve e fresco', ['Tinto muito tânico e encorpado', 'Fortificado doce', 'Tinto longamente envelhecido em barrica'], 'Os queijos frescos têm sabores suaves e delicados e pedem brancos leves e frescos.'),
             mc('Qual destes é um queijo fresco?', 'Mascarpone', ['Gruyère', 'Camembert', 'Manchego'], 'Minas, ricota, cottage, mascarpone e feta são queijos frescos: produção simples e rápida.'),
             mc('Qual destes vinhos é indicado para queijos frescos?', 'Vinho Verde', ['Porto', 'Barbera', 'Montepulciano d\'Abruzzo'], 'Sauvignon Blanc, Albariño e Vinho Verde são brancos leves que acompanham bem os queijos frescos.'),
             mc('Como os queijos de massa filada ficam elásticos?', 'A massa é mergulhada em água quente depois de separar o soro', ['Maturam por anos em adegas frias', 'Recebem bolor azul durante a cura', 'São prensados e secos ao ar'], 'É o mergulho da massa em água quente que dá a elasticidade típica da mozzarella e parentes.'),
             mc('Qual destes é um queijo de massa filada?', 'Mozzarella', ['Brie', 'Gorgonzola', 'Parmigiano-reggiano'], 'Mozzarella, caciocavallo e provolone são exemplos de massa filada.'),
             mc('Que branco combina com queijos de massa filada?', 'Chardonnay sem passagem por barrica', ['Chardonnay muito amadeirado e intenso', 'Moscatel licoroso', 'Porto tawny'], 'Para os queijos de massa filada, indicam-se brancos não intensos, como Sauvignon Blanc e Chardonnay sem passagem por barrica.'),
-            mc('Que uva, em versão tinta ou rosé, também acompanha queijos de massa filada?', 'Pinot Noir', ['Barbera', 'Zinfandel', 'Sangiovese'], 'Além dos brancos, tinto ou rosé de Pinot Noir é uma opção para os queijos de massa filada.')
+            mc('Que uva, em versão tinta ou rosé, também acompanha queijos de massa filada?', 'Pinot Noir', ['Tannat', 'Riesling', 'Moscatel'], 'Além dos brancos, tinto ou rosé de Pinot Noir costuma ser lembrado para os queijos de massa filada.')
           ] },
         { id: 'que-2', title: 'Crosta branca e queijos azuis', level: 'medio',
           tip: 'Brie e camembert têm crosta de Penicillium camemberti e pedem brancos de mais corpo e espumantes. Os azuis, salgados e às vezes picantes, vão bem com fortificados, espumantes e tintos frutados.',
           questions: [
             mc('Que fungo forma a crosta branca do brie e do camembert?', 'Penicillium camemberti', ['Aspergillus oryzae', 'Botrytis cinerea', 'Brettanomyces'], 'A crosta branca desses queijos de massa mole e cremosa vem do Penicillium camemberti.'),
-            mc('Qual destes grupos reúne queijos de pasta mole e crosta branca?', 'Brie, camembert, langres e coulommiers', ['Gorgonzola, roquefort e stilton', 'Gouda, edam e emmental', 'Manchego, grana padano e pecorino'], 'São queijos franceses de massa mole e cremosa.'),
+            mc('Qual destes grupos reúne queijos de pasta mole e crosta branca?', 'Brie, camembert e coulommiers', ['Gorgonzola, roquefort e stilton', 'Gouda, edam e emmental', 'Manchego, grana padano e pecorino'], 'São queijos franceses de massa mole e cremosa.'),
             mc('Que vinhos acompanham queijos de crosta branca?', 'Brancos de mais corpo e espumantes', ['Brancos muito leves e neutros', 'Tintos muito tânicos', 'Vinhos de sobremesa muito doces'], 'Para os queijos de crosta branca, indicam-se brancos de mais corpo e espumantes.'),
-            mc('Que tinto, em clima quente, pode acompanhar brie e camembert?', 'Pinot Noir', ['Cabernet Sauvignon', 'Barbera', 'Syrah'], 'Pinot Noir de clima quente, em versão tinta ou rosé, é uma opção para a crosta branca.'),
+            mc('Que uva, em versão tinta ou rosé de clima quente, costuma ser lembrada para brie e camembert?', 'Pinot Noir', ['Riesling', 'Moscatel', 'Sauvignon Blanc'], 'Pinot Noir de clima quente, em versão tinta ou rosé, é uma opção citada para a crosta branca.'),
             mc('Que característica define os queijos azuis?', 'Massa mole com veios de fungos Penicillium azulados ou esverdeados', ['Massa elástica mergulhada em água quente', 'Pasta dura com maturação muito longa', 'Coalhada fresca sem maturação'], 'Os fungos da família Penicillium ficam entremeados na massa cremosa e quebradiça.'),
             mc('Como é o sabor típico dos queijos azuis?', 'Salgado bem pronunciado, às vezes picante', ['Suave e levemente ácido', 'Neutro e lácteo', 'Doce e amanteigado'], 'Os queijos azuis têm sabor salgado bem pronunciado, às vezes picante.'),
             mc('Que grupo de vinhos é a harmonização clássica dos queijos azuis?', 'Fortificados, como Porto, Jerez e Madeira', ['Brancos leves e secos', 'Rosés delicados', 'Vinhos sem álcool'], 'Gorgonzola, roquefort e stilton combinam com fortificados; espumantes e tintos frutados também funcionam.'),
@@ -24040,15 +24092,15 @@ var Audit = (function () {
             mc('Que tintos combinam com um semiduro mais maturado?', 'Tintos frutados de corpo médio, como Syrah e Merlot', ['Brancos leves e cítricos', 'Espumantes brut', 'Vinhos fortificados doces'], 'Para os semiduros mais maturados, indicam-se tintos frutados de corpo médio; Cabernet Sauvignon também serve.'),
             mc('Qual destes é um queijo de pasta dura ou extra dura?', 'Parmigiano-reggiano', ['Brie', 'Mascarpone', 'Edam'], 'Parmigiano-reggiano, pecorino romano, grana padano e manchego têm pasta dura.'),
             mc('Que tintos acompanham queijos de pasta dura?', 'Tintos mais robustos, como Barbera e Sangiovese', ['Brancos leves e frescos', 'Rosés delicados', 'Espumantes doces'], 'Os de pasta dura combinam com tintos mais robustos; Montepulciano d\'Abruzzo, Cabernet Sauvignon e Merlot também aparecem.'),
-            mc('O que diferencia a pasta dura da semidura na produção?', 'O tempo de maturação', ['O tipo de leite, sempre de cabra', 'A presença de bolor azul', 'O mergulho em água quente'], 'A produção é parecida; o que muda é o tempo de maturação.'),
-            match('Ligue o queijo ao tipo de pasta', [['Manchego', 'Pasta dura'], ['Emmental', 'Pasta semidura'], ['Camembert', 'Mole com crosta branca'], ['Gorgonzola', 'Azul']], 'Cada tipo de queijo tem seu estilo de vinho.')
+            mc('O que costuma separar a pasta dura da semidura?', 'O tempo de maturação', ['O tipo de leite, sempre de cabra', 'A presença de bolor azul', 'O mergulho em água quente'], 'Em geral, o que mais separa é o tempo de maturação (a classificação varia entre fontes).'),
+            match('Ligue o queijo ao tipo de pasta', [['Manchego', 'Pasta dura'], ['Gouda', 'Pasta semidura'], ['Camembert', 'Mole com crosta branca'], ['Gorgonzola', 'Azul']], 'Cada tipo de queijo tem seu estilo de vinho.')
           ] },
         { id: 'que-4', title: 'Revisão: queijo e vinho', level: 'avancado',
           tip: 'Resumo: quanto mais intenso e maturado o queijo, mais corpo e estrutura o vinho pede; frescos ficam com brancos leves, azuis com fortificados.',
           questions: [
             match('Ligue o vinho ao grupo de queijos', [['Vinho Verde', 'Queijos frescos'], ['Chardonnay com barrica', 'Semiduro jovem'], ['Porto', 'Queijos azuis'], ['Barbera', 'Pasta dura']], 'Revisão dos pares principais.'),
             mc('Qual par queijo e vinho está correto?', 'Roquefort com Jerez ou Madeira', ['Ricota com Barbera', 'Mozzarella com Porto', 'Parmigiano com Vinho Verde'], 'Os azuis combinam com fortificados; frescos ficam com brancos leves; duros, com tintos robustos.'),
-            mc('Que queijo combina com Albariño?', 'Queijo fresco', ['Queijo de pasta dura', 'Queijo azul', 'Queijo semiduro muito maturado'], 'O Albariño é um branco leve de acidez moderada.'),
+            mc('Que queijo combina com Albariño?', 'Queijo fresco', ['Queijo de pasta dura', 'Queijo azul', 'Queijo semiduro muito maturado'], 'O Albariño é um branco leve e fresco.'),
             mc('Qual destes queijos combina com Sangiovese?', 'Pecorino romano', ['Cottage', 'Mascarpone', 'Brie'], 'Sangiovese é um dos tintos robustos indicados para a pasta dura.'),
             mc('Que tipo de vinho aparece como opção tanto para queijos de crosta branca quanto para azuis?', 'Espumante', ['Vinho Verde', 'Barbera', 'Montepulciano d\'Abruzzo'], 'Nos dois grupos, o espumante está entre os vinhos indicados.'),
             mc('Que uva branca pode ser servida tanto sem barrica (massa filada) quanto com barrica (semiduro jovem)?', 'Chardonnay', ['Albariño', 'Sauvignon Blanc', 'Riesling'], 'O estilo do Chardonnay muda com a barrica, e cada estilo se encaixa em um queijo diferente.'),
@@ -24060,67 +24112,64 @@ var Audit = (function () {
     { id: 'cerveja', title: 'Cerveja', country: 'Módulo 5 · Bebidas',
       lessons: [
         { id: 'cer-1', title: 'O que é cerveja', level: 'medio',
-          tip: 'Cerveja é fermentação do mosto de malte de cevada e água potável por levedura, com lúpulo. A água é de 90 a 95% da bebida. Parte do malte pode ser trocada por adjuntos, até um limite.',
+          tip: 'Cerveja é fermentação do mosto de malte de cevada e água potável por levedura, com lúpulo. A água é de 90 a 95% da bebida. Parte do malte pode ser trocada por adjuntos.',
           questions: [
             mc('Quais são os ingredientes básicos da cerveja?', 'Malte de cevada, água, levedura e lúpulo', ['Uva, água e levedura', 'Arroz polido, koji e água', 'Cana-de-açúcar, melaço e levedura'], 'O mosto de malte e água é fermentado pela levedura, com adição de lúpulo.'),
             mc('Que proporção da cerveja é água?', 'De 90 a 95%', ['De 20 a 30%', 'Cerca de 50%', 'Menos de 10%'], 'A água influencia sabor, cor e amargor; os cervejeiros ajustam sais, minerais e pH conforme o estilo.'),
             mc('O que é o malte?', 'Grão de cevada, ou outro cereal, germinado de forma controlada e depois seco', ['Flor da planta do lúpulo', 'Levedura que sobe à superfície', 'Açúcar adicionado ao mosto'], 'A germinação controlada seguida de secagem prepara o grão para a cervejaria.'),
             mc('Por que a cevada é o principal cereal da cerveja?', 'É rica em amido e enzimas, e a casca dura filtra o mosto', ['Não contém amido', 'Dá cor azul à bebida', 'É o único cereal que fermenta'], 'Amido, enzimas, proteínas, pouca gordura, sabor agradável e casca que filtra o mosto fazem dela a escolha clássica.'),
-            mc('O que são adjuntos cervejeiros?', 'Cereais, amidos e açúcares vegetais que substituem parte do malte', ['Leveduras selvagens', 'Variedades de lúpulo de amargor', 'Barris usados na maturação'], 'A legislação brasileira limita a substituição a 45% do extrato primitivo.'),
-            mc('Qual é o limite de adjuntos em relação ao extrato primitivo, na legislação brasileira?', '45%', ['5%', '15%', '80%'], 'Parte do malte de cevada pode ser substituída por adjuntos, até 45%.'),
-            mc('Quais são as três grandes famílias de cerveja?', 'Ales, Lagers e Lambics', ['Stouts, Porters e Pilsens', 'Trapistas, Abadias e Weiss', 'Brancas, rosés e tintas'], 'A divisão se baseia sobretudo no tipo de levedura e na forma de fermentação.')
+            mc('O que são adjuntos cervejeiros?', 'Cereais, amidos e açúcares vegetais que substituem parte do malte', ['Leveduras selvagens', 'Variedades de lúpulo de amargor', 'Barris usados na maturação'], 'Eles entram no lugar de parte do malte, que continua sendo a base.'),
+            mc('Qual era o teto de adjuntos em relação ao extrato primitivo no Decreto 6.871/2009, o regulamento brasileiro que vigorou por anos?', '45%', ['5%', '15%', '80%'], 'Parte do malte de cevada podia ser substituída por adjuntos, até 45% do extrato primitivo. Mudanças recentes na norma retiraram esse número, então confira sempre a regra em vigor.'),
+            mc('Segundo o curso, quais são as três grandes famílias de cerveja?', 'Ales, Lagers e Lambics', ['Stouts, Porters e Pilsens', 'Trapistas, Abadias e Weiss', 'Brancas, rosés e tintas'], 'A divisão se baseia sobretudo no tipo de levedura e na forma de fermentação.')
           ] },
         { id: 'cer-2', title: 'Lúpulo e levedura', level: 'medio',
           tip: 'O lúpulo é o tempero da cerveja: amargor, aroma, conservação, brilho e espuma. A levedura é um fungo unicelular; as de baixa fermentação formam as Lagers, as de alta formam as Ales.',
           questions: [
-            mc('Qual é o papel principal do lúpulo na cerveja?', 'Dar amargor e aroma, como um tempero', ['Fornecer o açúcar para a fermentação', 'Filtrar o mosto', 'Fermentar o mosto'], 'O lúpulo é o principal ingrediente de aroma e paladar da cerveja.'),
+            mc('Qual é o papel principal do lúpulo na cerveja?', 'Dar amargor e aroma, como um tempero', ['Fornecer o açúcar para a fermentação', 'Filtrar o mosto', 'Fermentar o mosto'], 'O lúpulo dá amargor e aroma à cerveja.'),
             mc('Que substâncias do lúpulo causam o amargor?', 'Alfa-ácidos', ['Óleos essenciais', 'Taninos do malte', 'Aspergillus'], 'Os óleos essenciais dão aroma; os alfa-ácidos trazem o amargor.'),
             mc('Como é o lúpulo de aroma?', 'Rico em óleos essenciais e pobre em alfa-ácidos', ['Pobre em óleos essenciais e rico em alfa-ácidos', 'Sem óleos e sem alfa-ácidos', 'Rico em amido'], 'O de amargor é o oposto: poucos óleos e muito alfa-ácido.'),
-            mc('O que significa dizer que o lúpulo tem efeito bacteriostático?', 'Inibe o crescimento das bactérias sem matá-las de imediato', ['Mata todas as bactérias instantaneamente', 'Acelera a fermentação', 'Clareia a cerveja'], 'Por isso é um conservante natural, e foi rapidamente adotado nas cervejarias dos mosteiros.'),
+            mc('O que significa dizer que o lúpulo tem efeito bacteriostático?', 'Inibe o crescimento das bactérias sem matá-las de imediato', ['Mata todas as bactérias instantaneamente', 'Acelera a fermentação', 'Clareia a cerveja'], 'Por isso o lúpulo é um conservante natural.'),
             mc('Que outras funções o lúpulo tem, além do sabor?', 'Conservação, brilho e qualidade da espuma', ['Aumentar o teor de álcool', 'Dar cor escura', 'Gaseificar a bebida'], 'Ele age como conservante e dá estabilidade coloidal, o que se vê no brilho e na espuma.'),
             mc('A levedura da cerveja pertence a qual reino?', 'Fungos', ['Plantas', 'Bactérias', 'Animais'], 'É um microrganismo unicelular do Reino Fungi.'),
             match('Ligue o lúpulo à sua característica', [['Lúpulo de aroma', 'Muitos óleos essenciais e poucos alfa-ácidos'], ['Lúpulo de amargor', 'Poucos óleos essenciais e muitos alfa-ácidos'], ['Efeito bacteriostático', 'Inibe as bactérias sem matá-las de imediato'], ['Estabilidade coloidal', 'Brilho e qualidade da espuma']], 'O lúpulo reúne sabor, aroma e conservação.')
           ] },
         { id: 'cer-3', title: 'Ales, Lagers e Lambics', level: 'avancado',
-          tip: 'Ales usam levedura de alta fermentação (sobe) e têm perfil frutado e complexo. Lagers, de baixa fermentação, são limpas e frescas e maturam frias. Lambics são ácidas, de fermentação espontânea, de Bruxelas.',
+          tip: 'Ales usam levedura de alta fermentação (sobe) e têm perfil frutado e complexo. Lagers, de baixa fermentação, são limpas e frescas e maturam frias. Lambics são ácidas, de fermentação espontânea, da região de Bruxelas.',
           questions: [
             mc('Que levedura fermenta as Ales?', 'Saccharomyces cerevisiae', ['Aspergillus oryzae', 'Brettanomyces apenas', 'Botrytis cinerea'], 'É a levedura de alta fermentação.'),
-            mc('Que perfil têm as Ales?', 'Mais frutado e complexo', ['Sempre neutro e limpo', 'Sempre ácido', 'Sempre sem aroma'], 'As leveduras de alta fermentação geram mais subprodutos, o que dá complexidade.'),
+            mc('Que perfil costumam ter as Ales?', 'Mais frutado e complexo', ['Sempre neutro e limpo', 'Sempre ácido', 'Sempre sem aroma'], 'Fermentam mais quentes, o que favorece ésteres frutados.'),
             mc('De onde vem o nome Lager?', 'Do alemão lagern, armazenar', ['Do latim lagena, garrafa', 'Do inglês large, grande', 'Do francês laguer, lago'], 'As Lagers são maturadas por semanas ou meses em temperatura bem baixa.'),
-            mc('Onde surgiram as Lagers?', 'Na Europa Central, em Plzeň (Pilsen)', ['No Japão', 'No Caribe', 'Na Escócia'], 'A Pilsen nasceu na República Tcheca.'),
+            mc('Em que cidade nasceu a Pilsen, lager clara de enorme influência?', 'Plzeň, na República Tcheca', ['Bruxelas, na Bélgica', 'Dublin, na Irlanda', 'Burton-on-Trent, na Inglaterra'], 'A Pilsen nasceu em Plzeň, em 1842.'),
             mc('Por que as Lagers são chamadas de cervejas de baixa fermentação?', 'A levedura se deposita no fundo em vez de formar camada espessa na superfície', ['Fermentam em barris baixos', 'Têm pouco álcool', 'Usam pouca água'], 'A levedura decanta no fim da fermentação.'),
-            mc('De que cidade é típica a Lambic?', 'Bruxelas, na Bélgica, e arredores', ['Munique', 'Londres', 'Praga'], 'Lambic é uma cerveja de trigo ácida da região de Bruxelas.'),
-            mc('Como se dá a fermentação da Lambic?', 'Espontânea, por bactérias e leveduras selvagens do ambiente', ['Por uma única levedura de laboratório', 'Sem nenhum microrganismo', 'Apenas por Aspergillus'], 'Os microrganismos vêm da própria cervejaria e do entorno, em técnica medieval anterior a Pasteur.'),
+            mc('De que cidade é típica a Lambic?', 'Bruxelas, na Bélgica, e arredores', ['Munique', 'Londres', 'Praga'], 'Lambic é uma cerveja ácida da região de Bruxelas.'),
+            mc('Como se dá a fermentação da Lambic?', 'Espontânea, por bactérias e leveduras selvagens do ambiente', ['Por uma única levedura de laboratório', 'Sem nenhum microrganismo', 'Apenas por Aspergillus'], 'Os microrganismos vêm da própria cervejaria e do entorno, numa tradição de séculos, muito anterior a Pasteur.'),
             match('Ligue a família ao traço', [['Ale', 'Levedura sobe, perfil frutado'], ['Lager', 'Levedura decanta, maturação fria'], ['Lambic', 'Fermentação espontânea e ácida'], ['Pilsen', 'Origem na República Tcheca']], 'Cada família tem levedura e perfil próprios.')
           ] },
         { id: 'cer-4', title: 'História da cerveja', level: 'medio',
-          tip: 'A cerveja é muito antiga: o Código de Hamurabi já regulava seu consumo. Na Idade Média os monges guardaram a técnica; o lúpulo veio na Idade Média e, no século XIX, Pasteur estudou as leveduras.',
+          tip: 'A cerveja é muito antiga: o Código de Hamurabi já trazia regras sobre ela. Na Idade Média os monges guardaram a técnica e o lúpulo aparece nos registros; no século XIX, Pasteur estudou as leveduras.',
           questions: [
-            mc('Que código de leis antigo regulava a produção e o consumo de cerveja?', 'O Código de Hamurabi, da Babilônia', ['A Lei de Pureza Alemã', 'O Código Napoleônico', 'O Decreto da Lei Seca'], 'Era o primeiro código de leis escrito e punia severamente a cerveja ruim ou adulterada.'),
-            mc('No Código de Hamurabi, quanto de cerveja recebia por dia um trabalhador comum?', '2 litros', ['1 litro', '10 litros', '5 litros'], 'Funcionários públicos recebiam 3 litros; administradores e sacerdotes, 5 litros.'),
+            mc('Que código de leis antigo trazia regras sobre a cerveja?', 'O Código de Hamurabi, da Babilônia', ['A Lei de Pureza Alemã', 'O Código Napoleônico', 'O Decreto da Lei Seca'], 'É um dos primeiros códigos de leis escritos e trazia regras sobre a cerveja.'),
             mc('Qual ingrediente as cervejas antigas ainda não usavam?', 'Lúpulo', ['Cereais', 'Água', 'Levedura'], 'O lúpulo não era conhecido; usavam-se ervas, frutos e raízes para dar sabor.'),
-            mc('Por que a cerveja era comum na Europa medieval?', 'A água era de má qualidade e a cerveja, por ser fervida, era mais segura', ['Era proibida a água potável', 'Era mais cara que o vinho', 'Só os reis podiam bebê-la'], 'Os monges detinham o conhecimento e criaram muitas receitas nos mosteiros.'),
+            mc('Por que a cerveja era comum na Europa medieval?', 'A água nem sempre era segura e a cerveja, por ser fervida, era uma opção mais segura', ['Era proibida a água potável', 'Era mais cara que o vinho', 'Só os reis podiam bebê-la'], 'Os monges detinham o conhecimento e criaram muitas receitas nos mosteiros.'),
             mc('Que povo da Antiguidade preferia o vinho à cerveja, embora a conhecesse?', 'Os romanos', ['Os babilônios', 'Os germanos', 'Os gauleses'], 'A cerveja era apreciada nas regiões dominadas por Roma, sobretudo entre gauleses e germanos.'),
-            mc('Que estilo nasceu em Burton-on-Trent, graças à água rica em sulfatos?', 'A IPA', ['A Pilsen', 'A Lambic', 'A Trapista'], 'A água de excelente qualidade e rica em sulfatos marcou as cervejas inglesas dessa cidade.'),
             mc('Que estilo foi criado na República Tcheca no século XIX?', 'A Pilsen', ['A IPA', 'A Lambic', 'A Stout'], 'Também no século XIX Pasteur estudou as leveduras.'),
-            order('Ordene do mais antigo ao mais recente', ['Código de Hamurabi regula a cerveja', 'Primeiro registro do uso do lúpulo (Idade Média)', 'Estudos de Pasteur sobre leveduras (século XIX)'], 'Da Babilônia antiga, passando pela Idade Média, até a ciência moderna.')
+            order('Ordene do mais antigo ao mais recente', ['Código de Hamurabi regula a cerveja', 'Lúpulo aparece nos registros europeus (Idade Média)', 'Estudos de Pasteur sobre leveduras (século XIX)'], 'Da Babilônia antiga, passando pela Idade Média, até a ciência moderna.')
           ] },
         { id: 'cer-5', title: 'Escolas cervejeiras e Brasil', level: 'avancado',
-          tip: 'Escola cervejeira é reconhecida pela tradição e pela influência: Alemanha (com a República Tcheca), Bélgica, Inglaterra e Estados Unidos. No Brasil, a cerveja chegou com os europeus; Brahma e Antarctica se fundiram e formaram a AB InBev.',
+          tip: 'Escola cervejeira é reconhecida pela tradição e pela influência: Alemanha (com a República Tcheca), Bélgica, Inglaterra e Estados Unidos. No Brasil, a cerveja chegou com os europeus; Brahma e Antarctica se uniram em 1999 e formaram a AmBev, hoje parte do grupo AB InBev.',
           questions: [
-            mc('Que país, origem da Pilsen, está incluído na área da escola cervejeira alemã?', 'República Tcheca', ['Bélgica', 'Inglaterra', 'Holanda'], 'A área da escola alemã inclui a República Tcheca.'),
-            mc('Que país concentra a maioria dos mosteiros cervejeiros, com destaque para os trapistas?', 'Bélgica', ['Alemanha', 'Estados Unidos', 'Japão'], 'A Bélgica é símbolo de diversidade e ousadia cervejeira.'),
-            mc('O que é a CAMRA?', 'Movimento inglês de resgate das verdadeiras Ales', ['Escola cervejeira belga', 'Associação de cervejeiros caseiros do Brasil', 'Lei de pureza da Inglaterra'], 'A sigla vem de Campaign for Real Ale e marcou o renascimento da cerveja.'),
-            mc('Qual país preservou a tradição das tabernas e criou os pubs?', 'Inglaterra', ['Bélgica', 'Alemanha', 'República Tcheca'], 'A raiz cervejeira inglesa remonta aos vikings.'),
-            mc('Qual país tem o maior movimento de cervejeiros caseiros e microcervejarias da história contemporânea?', 'Estados Unidos', ['Alemanha', 'Bélgica', 'Inglaterra'], 'Os EUA reinterpretaram a cultura cervejeira nas últimas décadas.'),
-            mc('Que empresa nasceu da fusão das cervejarias Brahma e Antarctica?', 'A AB InBev', ['A CAMRA', 'A ACervA', 'A Lindores'], 'A empresa é a que tem mais marcas de cerveja no mundo.'),
-            mc('Por que a qualidade das cervejas brasileiras caiu durante a Primeira Guerra Mundial?', 'Faltaram malte e lúpulo importados, e passou-se a usar milho, arroz e trigo', ['Proibiram a fermentação', 'A água ficou salgada', 'Os cervejeiros trocaram a levedura por bactérias'], 'O malte e o lúpulo vinham da Alemanha e da Áustria.'),
-            mc('Qual é a diferença da cerveja artesanal para a industrial, além da escala?', 'Matéria-prima de melhor qualidade e produtos regionais, com sabores mais marcantes', ['Uso exclusivo de adjuntos', 'Ausência de lúpulo', 'Fermentação sem levedura'], 'Isso gera sabores mais robustos e únicos.')
+            mc('Que país, origem da Pilsen, está incluído na área da escola cervejeira alemã, no esquema do curso?', 'República Tcheca', ['Bélgica', 'Inglaterra', 'Holanda'], 'A área da escola alemã inclui a República Tcheca.'),
+            mc('Que país é famoso pelas cervejas de mosteiro, com destaque para as trapistas, e é símbolo de diversidade cervejeira?', 'Bélgica', ['Estados Unidos', 'Japão', 'Argentina'], 'A Bélgica é símbolo de diversidade e ousadia cervejeira.'),
+            mc('O que é a CAMRA?', 'Movimento inglês de defesa das Ales tradicionais (real ale)', ['Escola cervejeira belga', 'Associação de cervejeiros caseiros do Brasil', 'Lei de pureza da Inglaterra'], 'A sigla vem de Campaign for Real Ale.'),
+            mc('O que significa a sigla inglesa CAMRA?', 'Campaign for Real Ale', ['Campaign for Rustic Ale', 'Cervejeiros Associados do Reino Anglo', 'Craft Ale Makers of Rural Areas'], 'É o movimento inglês de defesa das Ales tradicionais.'),
+            mc('Que país é associado ao forte movimento contemporâneo de cervejeiros caseiros e microcervejarias (craft)?', 'Estados Unidos', ['República Tcheca', 'Japão', 'Rússia'], 'Os EUA reinterpretaram a cultura cervejeira nas últimas décadas.'),
+            mc('Que empresa nasceu em 1999 da união das cervejarias Brahma e Antarctica?', 'A AmBev', ['A CAMRA', 'A Cantillon', 'A Guinness'], 'Mais tarde a AmBev se juntou à belga Interbrew (2004) e passou a integrar o grupo AB InBev.'),
+            mc('O que costuma caracterizar a cerveja industrial?', 'Produção em grande escala, com foco em padrão e volume', ['Fermentação sem levedura', 'Ausência de lúpulo', 'Produção sempre feita em casa'], 'A cerveja artesanal, em geral, tem escala menor e foco em ingredientes selecionados e produtos regionais.')
           ] },
         { id: 'cer-6', title: 'Harmonizar com cerveja', level: 'avancado',
           tip: 'A harmonização busca um terceiro produto melhor que cada item isolado. Quatro pilares: equilíbrio de forças (o principal), semelhança, contraste e complementação. A cor nem sempre indica corpo.',
           questions: [
-            mc('Qual é o principal pilar da harmonização com cerveja?', 'Equilíbrio de forças', ['Semelhança', 'Contraste', 'Tradição'], 'Cerveja leve vai com prato leve; cerveja intensa, com prato potente.'),
+            mc('Segundo o curso, qual é o pilar principal da harmonização com cerveja?', 'Equilíbrio de forças', ['Semelhança', 'Contraste', 'Tradição'], 'Cerveja leve vai com prato leve; cerveja intensa, com prato potente.'),
             mc('Quais são os quatro pilares da harmonização com cerveja?', 'Equilíbrio de forças, semelhança, contraste e complementação', ['Cor, espuma, preço e marca', 'Aroma, cor, rótulo e copo', 'Doçura, acidez, tanino e álcool'], 'Os pilares devem funcionar juntos.'),
             mc('O que é o chamado terceiro produto numa harmonização?', 'Resultado melhor do que cada item separado', ['Uma terceira bebida servida depois', 'Um molho adicionado ao prato', 'Uma sobremesa'], 'Comida e cerveja devem estar juntas na boca.'),
             mc('Com o pilar do contraste, a gordura do prato é contrabalançada por quê?', 'Amargor, álcool, acidez ou carbonatação', ['Mais gordura', 'Apenas açúcar', 'Apenas sal'], 'Nenhuma parte deve se sobrepor à outra.'),
@@ -25527,6 +25576,100 @@ var Audit = (function () {
   CourseKit.add([borgonha, rhoneLoire, champagne, mediterraneo]);
 })();
 
+// ---- 58_CourseHarmonizacao.js
+/**
+ * Curso: Harmonização (princípios, brancos, tintos, espumantes, doces e fortificados).
+ * Origem: cartões de harmonização do material de aula (23_SeedStudyHAR.js) + princípios gerais de fonte aberta
+ * (Wikipedia, "Food and wine pairing"), sempre reescritos com palavras próprias. Itens "conferir" ficaram de fora.
+ * Harmonização é opinião: as perguntas falam de clássicos e tendências ("costuma"), nunca de leis.
+ */
+(function () {
+  var mc = CourseKit.mc, match = CourseKit.match, order = CourseKit.order;
+
+  CourseKit.add([
+    { id: 'harmonizacao', title: 'Harmonização', country: 'Harmonização',
+      lessons: [
+
+        { id: 'har-1', title: 'Por que e como harmonizar', level: 'medio',
+          tip: 'O ponto de partida é o peso: prato leve pede vinho leve, prato rico pede vinho de mais corpo. Dali, você escolhe entre espelhar (congruência) ou contrastar. E o gosto pessoal sempre tem a última palavra.',
+          questions: [
+            mc('Na harmonização, o que significa buscar peso equivalente?', 'Prato leve com vinho leve, prato rico com vinho de mais corpo', ['Sempre combinar vinho tinto com carne', 'Escolher o vinho mais caro da carta', 'Servir o vinho mais forte com o prato mais delicado'], 'Quando o peso é parecido, nenhum dos dois ofusca o outro. É o primeiro filtro de quase toda harmonização.'),
+            mc('O que costuma acontecer com um prato delicado servido com um vinho muito encorpado?', 'O vinho domina e o prato se perde', ['O prato fica ainda mais saboroso', 'Nada muda, o corpo do vinho não importa', 'O vinho perde o álcool'], 'Quando um dos dois é muito mais intenso, ele ofusca o outro. Por isso o peso conta tanto.'),
+            mc('O que costuma definir o peso de um prato?', 'O sabor dominante, muitas vezes o molho', ['Só o tipo de carne ou de peixe', 'A cor do prato', 'O tamanho da porção'], 'Um frango pode ser leve ou pesado, dependendo do molho. Olhe para o sabor que domina o prato.'),
+            mc('Em uma harmonização por congruência, o que se procura?', 'Características parecidas entre vinho e prato', ['Características opostas entre vinho e prato', 'Um vinho sem nenhum aroma', 'Um prato sem nenhum tempero'], 'Congruência é espelhar: por exemplo, um vinho terroso com um prato terroso.'),
+            mc('Qual é um exemplo clássico de harmonização por contraste?', 'Vinho ácido e fresco com um prato cremoso', ['Vinho terroso com prato terroso', 'Vinho doce com sobremesa doce', 'Vinho leve com prato leve'], 'No contraste, o frescor do vinho limpa a cremosidade do prato e deixa a boca pronta para o próximo gole.'),
+            mc('Qual é o papel das regras clássicas de harmonização?', 'Ser um ponto de partida, sem tirar o gosto pessoal', ['Valer como lei que não admite exceção', 'Substituir a degustação', 'Valer só para vinhos europeus'], 'As orientações ajudam a viver a experiência de forma mais especial, mas harmonizar também é preferência pessoal.'),
+            order('Ordene do vinho mais leve ao mais encorpado', ['Vinho Verde', 'Chardonnay com barrica', 'Cabernet Sauvignon'], 'Vinho Verde é um branco leve; o Chardonnay de barrica é um branco mais encorpado; o Cabernet Sauvignon é um tinto robusto.')
+          ] },
+
+        { id: 'har-2', title: 'O que o vinho faz com o prato', level: 'medio',
+          tip: 'Cada componente do vinho age sobre o prato: acidez limpa a gordura, tanino se suaviza com proteína, doçura acalma o picante, álcool pode esquentar. Entender o porquê ajuda a escolher sem decorar.',
+          questions: [
+            mc('O que a acidez do vinho costuma fazer com um prato gorduroso?', 'Corta a gordura e refresca a boca', ['Deixa o prato mais pesado', 'Aumenta a gordura', 'Apaga o sabor de todo o prato'], 'A acidez limpa a boca e equilibra a riqueza do prato, por isso espumantes e brancos ácidos vão bem com pratos ricos.'),
+            mc('Em relação à acidez do prato, o vinho costuma funcionar melhor se for...', 'Pelo menos tão ácido quanto o prato', ['Sem nenhuma acidez', 'Bem menos ácido que o prato', 'Sempre doce'], 'Diante de um prato bem ácido, um vinho pouco ácido parece fraco e sem graça.'),
+            mc('Por que um tinto tânico costuma ir bem com carne?', 'Proteína e gordura suavizam a sensação seca dos taninos', ['Porque a carne não tem sabor', 'Porque o tanino adoça a carne', 'Porque a carne tem muita acidez'], 'Sem proteína ou gordura, o tanino parece seco e áspero. Com elas, ele fica mais macio.'),
+            mc('Um vinho de sobremesa costuma funcionar melhor se for...', 'Mais doce do que a sobremesa', ['Menos doce do que a sobremesa', 'Totalmente seco', 'Sempre tinto'], 'Se a sobremesa for mais doce que o vinho, o vinho tende a parecer azedo e fraco.'),
+            mc('O que o álcool alto de um vinho costuma fazer com pratos picantes?', 'Reforça a sensação de ardência', ['Apaga a pimenta', 'Deixa o prato mais frio', 'Não interfere em nada'], 'Pimenta e álcool alto juntos aumentam o calor na boca. Vinhos de menos álcool ou com um toque de doçura costumam acalmar.'),
+            mc('Qual é o papel da doçura em um prato picante?', 'Acalma a sensação de ardência', ['Aumenta a ardência', 'Deixa o prato salgado', 'Cancela a acidez do vinho'], 'A doçura suaviza o calor da pimenta.'),
+            mc('Qual é um exemplo clássico de contraste entre sal e doçura?', 'Queijo azul salgado com Vinho do Porto', ['Ricota com Vinho Verde', 'Mozzarella com Chardonnay sem barrica', 'Parmigiano com Barbera'], 'O sal do queijo e a doçura do Porto se equilibram. É um clássico de contraste.'),
+            match('Ligue o componente ao seu efeito na mesa', [['Acidez', 'Corta gordura e refresca'], ['Tanino', 'Se suaviza com proteína e gordura'], ['Doçura', 'Acalma a pimenta'], ['Álcool alto', 'Pode reforçar o ardor']], 'São quatro ferramentas simples; ao entender o efeito de cada uma, você escolhe com mais segurança.')
+          ] },
+
+        { id: 'har-3', title: 'Brancos e a mesa', level: 'medio',
+          tip: 'Brancos secos, frescos e frutados acompanham peixes, frutos do mar e pratos leves; brancos de mais corpo, até com passagem por barrica, enfrentam pratos cremosos e ricos.',
+          questions: [
+            mc('Que branco costuma acompanhar bem sushi?', 'Sauvignon Blanc ou Riesling seco', ['Tinto muito tânico', 'Vinho fortificado doce', 'Chardonnay muito amadeirado'], 'Um branco seco e frutado respeita a delicadeza do peixe.'),
+            mc('Qual branco combina com o frescor e a acidez do ceviche?', 'Vinho Verde ou Sauvignon Blanc', ['Porto tawny', 'Barolo', 'Chardonnay com muita barrica'], 'O ceviche é cítrico e leve. Um branco leve e cítrico acompanha esse frescor.'),
+            mc('Qual branco espanhol costuma acompanhar uma paella?', 'Albariño ou Verdejo', ['Tempranillo', 'Gewürztraminer', 'Pinot Noir'], 'A paella é uma receita espanhola; brancos da própria Espanha são um clássico com ela.'),
+            mc('Qual branco português é escolha clássica para bacalhau à Gomes de Sá?', 'Alvarinho de Monção ou Encruzado', ['Moscatel licoroso', 'Barbera', 'Zinfandel'], 'Prato português com branco português: é a escolha clássica.'),
+            mc('Por que a lagosta à Thermidor pede um branco encorpado, como Chardonnay com carvalho?', 'Para acompanhar a riqueza do molho cremoso', ['Porque lagosta pede vinho muito ácido e leve', 'Porque o Chardonnay não tem corpo', 'Porque o carvalho tira o gosto do molho'], 'Molho cremoso é um prato rico e pede um vinho com corpo à altura.'),
+            mc('Que branco costuma acompanhar um frango ao curry?', 'Gewürztraminer', ['Vinho Verde muito leve', 'Cabernet Sauvignon', 'Porto vintage'], 'O Gewürztraminer tem um toque de especiarias que acompanha o tempero intenso do prato.'),
+            mc('Qual branco seco e mineral costuma acompanhar um carpaccio?', 'Pinot Grigio italiano', ['Sauternes', 'Chardonnay muito amadeirado', 'Syrah'], 'Ele realça a carne crua e o molho delicado, sem pesar.'),
+            match('Ligue o prato ao branco clássico', [['Sushi', 'Sauvignon Blanc ou Riesling seco'], ['Paella', 'Albariño ou Verdejo'], ['Camarões grelhados com pimenta', 'Chenin Blanc ou Viognier'], ['Pasta Alfredo', 'Pinot Grigio ou Chardonnay pouco amadeirado']], 'Pratos leves ou de frutos do mar vão com brancos frescos; molhos cremosos aceitam um pouco mais de corpo.')
+          ] },
+
+        { id: 'har-4', title: 'Tintos e a mesa', level: 'medio',
+          tip: 'Tintos de corpo médio vão bem com molho de tomate e queijo; encorpados encaram carnes e molhos ricos; os mais frutados e macios acompanham pratos suculentos ou condimentados.',
+          questions: [
+            mc('Que tintos costumam acompanhar o bife à parmegiana?', 'Chianti ou Barbera', ['Sauternes', 'Vinho Verde', 'Gewürztraminer'], 'Tintos italianos de corpo médio vão bem com o molho de tomate e o queijo derretido.'),
+            mc('Que tintos costumam acompanhar a lasanha?', 'Sangiovese ou Barolo', ['Vinho Verde', 'Prosecco', 'Riesling seco'], 'As camadas de molho de carne e queijo pedem um tinto com estrutura.'),
+            mc('Que vinho costuma acompanhar o coq au vin, o frango cozido com vinho tinto?', 'Pinot Noir ou Borgonha', ['Moscatel', 'Prosecco', 'Sauvignon Blanc'], 'O Pinot Noir realça frango cozido lentamente com vinho tinto, cogumelos e ervas.'),
+            mc('Que tinto brasileiro costuma encarar uma feijoada?', 'Tannat', ['Albariño', 'Pinot Grigio', 'Vinho Verde'], 'A feijoada é rica, com feijão preto e carne de porco. O Tannat tem estrutura para encará-la.'),
+            mc('Que tinto suave e frutado destaca um ratatouille?', 'Grenache', ['Barolo', 'Tannat', 'Cabernet Sauvignon com carvalho'], 'Legumes assados e molho de tomate pedem um tinto mais macio e frutado.'),
+            mc('Qual tinto jovem e frutado combina com um hambúrguer clássico?', 'Merlot', ['Porto vintage', 'Riesling seco', 'Sauternes'], 'A Merlot combina com a suculência e os condimentos do hambúrguer.'),
+            mc('Que vinhos costumam acompanhar um chili com carne?', 'Zinfandel ou Malbec', ['Vinho Verde', 'Prosecco', 'Pinot Grigio'], 'Eles equilibram o calor e os sabores robustos do prato.'),
+            match('Ligue o prato ao tinto clássico', [['Lasanha', 'Sangiovese ou Barolo'], ['Coq au vin', 'Pinot Noir ou Borgonha'], ['Curry de cordeiro', 'Syrah ou Shiraz'], ['Costelas com barbecue', 'Cabernet Sauvignon com carvalho']], 'Cada prato rico encontra um tinto com estrutura ou com fruta à altura.')
+          ] },
+
+        { id: 'har-5', title: 'Espumantes na mesa', level: 'avancado',
+          tip: 'A acidez e as bolhas limpam a boca e equilibram pratos ricos e gordurosos. Espumante leve com prato leve; encorpado com prato substancial; e a doçura do vinho deve se alinhar com a do prato.',
+          questions: [
+            mc('O que a acidez do espumante faz com pratos ricos e gordurosos?', 'Equilibra a riqueza do prato', ['Deixa o prato mais gorduroso', 'Elimina todo o sabor', 'Só funciona com sobremesas'], 'A acidez e a efervescência refrescam a boca, o que equilibra a gordura.'),
+            mc('Como combinar o corpo do espumante com o prato?', 'Leve com prato leve, encorpado com prato substancial', ['Sempre o mais encorpado possível', 'Sempre o mais leve possível', 'O corpo do espumante não importa'], 'É o mesmo princípio do peso equivalente, agora com bolhas.'),
+            mc('Qual destes é um clássico para o Prosecco?', 'Canapés, bruschettas e crostini', ['Costelas com barbecue', 'Feijoada', 'Chocolate amargo'], 'O Prosecco, leve e fresco, é um aperitivo versátil e acompanha petiscos leves.'),
+            mc('Que prato costuma ser realçado pela frescura do Prosecco?', 'Ostras, camarões grelhados ou ceviche', ['Cordeiro assado', 'Lasanha', 'Pudim'], 'Frutos do mar leves e frescos combinam com a frescura do espumante.'),
+            mc('Que tipo de champanhe acentua pratos como lagosta e camarão?', 'Champanhe encorpado', ['Champanhe muito leve e sem acidez', 'Vinho do Porto', 'Tinto tânico'], 'Pratos de frutos do mar mais ricos pedem um champanhe com mais corpo.'),
+            mc('Que prato costuma ser realçado pela acidez e complexidade do champanhe?', 'Sushi ou pato à Pequim', ['Bife à parmegiana', 'Feijoada', 'Brownie de chocolate'], 'A acidez e a complexidade do champanhe vão bem com a comida asiática.'),
+            mc('Qual harmonização clássica do champanhe com frutos secos?', 'Amêndoas torradas', ['Hambúrguer', 'Lasanha', 'Ceviche'], 'Amêndoas torradas com champanhe é uma combinação clássica.'),
+            mc('Que cuidado vale para a doçura do espumante?', 'Combinar com a doçura do prato ou da sobremesa', ['Ignorar, pois espumante nunca é doce', 'Servir sempre o mais doce', 'Servir sempre o mais seco'], 'Dos princípios dos espumantes: a doçura do vinho deve combinar com a do prato.')
+          ] },
+
+        { id: 'har-6', title: 'Doces e fortificados com sobremesa', level: 'avancado',
+          tip: 'O vinho doce precisa ser mais doce do que a sobremesa. A acidez dá frescor, e o contraste entre salgado e doce também funciona. Botritizados vão com queijos azuis e patês; Porto, com queijo duro e chocolate.',
+          questions: [
+            mc('Qual é um princípio clássico entre vinho doce e sobremesa?', 'O vinho deve ser mais doce que a sobremesa', ['O vinho deve ser seco', 'A sobremesa deve ser mais doce que o vinho', 'A doçura não importa'], 'Senão o vinho tende a parecer azedo e fraco. É um dos princípios clássicos para doces.'),
+            mc('Em que momento da refeição costuma acontecer a harmonização com doces?', 'No final da refeição', ['Antes do prato principal, sempre', 'Só no aperitivo', 'Durante a entrada'], 'Os doces costumam vir ao fim do jantar.'),
+            mc('Qual destes costuma acompanhar um vinho botritizado, como o Sauternes?', 'Queijo azul, foie gras ou patês', ['Churrasco', 'Sushi', 'Salada cítrica'], 'Vinhos botritizados têm sabores complexos de mel e frutas secas e combinam com queijos azuis, foie gras, sobremesas de frutas e patês.'),
+            mc('Que vinho de colheita tardia equilibra acidez e doçura com frutas?', 'Riesling de colheita tardia', ['Barolo', 'Vinho Verde', 'Tannat'], 'Colheita tardia vai com frutas frescas, sobremesas de frutas e queijos de cabra.'),
+            mc('O Ice Wine, de uvas congeladas, costuma acompanhar...', 'Sobremesas de frutas, queijos suaves e frutas frescas', ['Carnes defumadas', 'Chili com carne', 'Sushi'], 'As uvas congeladas dão doçura intensa e sabor frutado.'),
+            mc('Qual é a combinação clássica do Vin Santo, da Toscana?', 'Biscoitos cantuccini', ['Costelas com barbecue', 'Ostras', 'Queijo fresco'], 'O Vin Santo tem caráter amendoado e notas de caramelo; combina com biscotti, sobremesas com nozes e queijos curados.'),
+            mc('Com o que o Vinho do Porto costuma combinar?', 'Queijos duros, chocolate, frutas secas e carnes defumadas', ['Só saladas leves', 'Só frutos do mar', 'Só pratos muito picantes'], 'O Porto é versátil: pode vir antes, durante ou depois da refeição.'),
+            match('Ligue o vinho à sua harmonização clássica', [['Sauternes', 'Foie gras e patês'], ['Riesling de colheita tardia', 'Frutas frescas e queijo de cabra'], ['Vin Santo', 'Biscotti e tiramisù'], ['Porto', 'Chocolate e frutas secas']], 'Cada doce tem seu parceiro clássico.')
+          ] }
+      ] }
+  ]);
+})();
+
 // ---- 58_CourseMod1Enologia.js
 /**
  * Curso, Módulo 1 · Enologia (Introdução à Enologia): qualidade e composição do vinho, maturação, vindima,
@@ -26556,6 +26699,323 @@ CourseKit.add((function () {
       ]
     }
   ]);
+})();
+
+// ---- 59_CourseStudyCerveja.js
+/**
+ * Conteúdo de estudo (parte que ensina) das lições de CERVEJA (cer-1 a cer-6).
+ * Textos próprios. Fatos da aula (apostila do Módulo 5) e de fontes abertas (BJCP 2021, Wikimedia Commons), indicados onde aparecem.
+ * Imagens em src/media/cerveja/ (Wikimedia Commons, licenças livres, com crédito em cada bloco).
+ */
+CourseKit.study({
+
+  /* ========================= cer-1 · O que é cerveja ========================= */
+  'cer-1': [
+    { t: 'p', x: 'Cerveja é, no fundo, uma sopa de grãos que um fungo minúsculo transforma em bebida. Vamos ver como, ingrediente por ingrediente. Se algo parecer novo, tudo bem: é assim mesmo no começo.' },
+    { t: 'h', x: 'Os quatro ingredientes' },
+    { t: 'list', items: [
+      '**Malte de cevada**: fornece o açúcar (fermentável), a cor e boa parte do sabor.',
+      '**Água**: de 90 a 95% da cerveja é água. Ela influencia sabor, cor e amargor, e os cervejeiros ajustam sais, minerais e pH conforme o estilo.',
+      '**Lúpulo**: o tempero. Dá amargor e aroma e ajuda na conservação.',
+      '**Levedura**: o fungo que come o açúcar e produz álcool e gás carbônico.'
+    ] },
+    { t: 'bars', title: 'De que é feita uma cerveja (ordem de grandeza)', data: [['Água', 92.5, '90 a 95%'], ['Todo o resto somado (álcool, malte, lúpulo...)', 7.5, 'o que sobra']], max: 100, cap: 'A barra mostra o meio da faixa de 90 a 95% de água, só para visualizar o tamanho. Por isso a água importa tanto.' },
+    { t: 'h', x: 'O que é malte?' },
+    { t: 'p', x: '**Malte** é o grão de cevada (ou de outro cereal) que foi **germinado de forma controlada e depois seco**. Ao germinar, o grão ativa enzimas e deixa o amido acessível; a secagem interrompe o processo e define cor e sabor.' },
+    { t: 'fig', src: 'cerveja/malte-cevada.jpg', alt: 'Grãos de malte de cevada de cor dourada, alguns com pequenas raízes secas', cap: 'Malte: grãos de cevada germinados e secos. Os fiozinhos são as raízes da germinação.', credit: 'Y. Kohno (Wikimedia Commons)', lic: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Malt.JPG' },
+    { t: 'callout', kind: 'dica', x: 'Quanto mais o malte é tostado na secagem, mais escura a cor e mais notas de pão, caramelo, cacau e café.' },
+    { t: 'h', x: 'Por que a cevada?' },
+    { t: 'p', x: 'Outros cereais servem, mas a cevada é a escolha clássica porque reúne **amido** (a matéria-prima do açúcar), **enzimas** (que quebram o amido), proteínas, pouca gordura e sabor agradável. Tem ainda uma **casca dura**, que funciona como filtro natural do mosto (o líquido doce da mistura de malte e água).' },
+    { t: 'h', x: 'Adjuntos' },
+    { t: 'p', x: '**Adjuntos** são cereais, amidos e açúcares vegetais (milho, arroz, trigo, por exemplo) que substituem parte do malte. O regulamento brasileiro que vigorou por anos (Decreto 6.871/2009) fixava esse teto em **45% do extrato primitivo** (o extrato do mosto de origem, antes de fermentar). Mudanças recentes na norma retiraram esse número do texto, então vale conferir sempre a regra em vigor. Em qualquer caso, o malte de cevada segue sendo a base.' },
+    { t: 'steps', items: [
+      '**Maltagem**: a cevada germina e é seca (vira malte).',
+      '**Moagem e mosturação**: o malte moído é misturado à água morna; as enzimas transformam o amido em açúcares.',
+      '**Filtração**: separa o mosto doce dos restos de casca.',
+      '**Fervura com lúpulo**: o amargor e o aroma entram; a fervura também higieniza o mosto.',
+      '**Fermentação**: a levedura transforma açúcar em álcool e gás carbônico.',
+      '**Maturação e envase**: a cerveja repousa, clareia e é engarrafada ou embarrilada.'
+    ] },
+    { t: 'fig', src: 'cerveja/caldeiras-cobre.jpg', alt: 'Grandes caldeiras de cobre com chaminés numa sala de cervejaria', cap: 'Caldeiras de cobre de uma cervejaria em Munique: é nelas que o mosto é preparado e fervido com o lúpulo.', credit: 'Jorge Royan (Wikimedia Commons)', lic: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Munich_-_Copper_containers_in_a_beer_factory_-_7945.jpg' },
+    { t: 'compare', a: { title: 'Ales', items: ['Levedura de alta fermentação', 'Costuma ser mais frutada e complexa'] }, b: { title: 'Lagers', items: ['Levedura de baixa fermentação', 'Perfil limpo e fresco, maturação fria'] } },
+    { t: 'p', x: 'Existe ainda uma terceira família, as **Lambics**, de fermentação espontânea. No curso, a divisão em **Ales, Lagers e Lambics** se baseia sobretudo no tipo de levedura e na forma de fermentar. Na lição 3 vamos mergulhar nisso.' },
+    { t: 'glossary', items: [['Mosto', 'Líquido doce obtido do malte e da água, antes de fermentar.'], ['Malte', 'Grão germinado de forma controlada e depois seco.'], ['Adjunto', 'Cereal, amido ou açúcar vegetal que substitui parte do malte.'], ['Extrato primitivo', 'O extrato (substâncias dissolvidas, sobretudo açúcares) do mosto de origem, antes da fermentação.']] },
+    { t: 'callout', kind: 'lembrar', x: '1) Cerveja = malte de cevada + água + lúpulo + levedura. 2) De 90 a 95% é água. 3) Adjuntos podem trocar parte do malte; o decreto brasileiro que vigorou por anos usava o teto de 45% do extrato primitivo. 4) Famílias usadas no curso: Ales, Lagers e Lambics.' }
+  ],
+
+  /* ========================= cer-2 · Lúpulo e levedura ========================= */
+  'cer-2': [
+    { t: 'p', x: 'Imagine uma cerveja sem lúpulo: doce, sem graça e mais fácil de estragar. O lúpulo é o tempero que faz a diferença, e a levedura é a cozinheira invisível. Vamos conhecer os dois.' },
+    { t: 'fig', src: 'cerveja/lupulo-cones.jpg', alt: 'Cachos de cones verdes de lúpulo com folhas serrilhadas', cap: 'Cones de lúpulo (Humulus lupulus), as flores da planta usadas na cerveja.', credit: 'Magdalena Šajinovićová (Wikimedia Commons)', lic: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Humulus_lupulus_cones.jpg' },
+    { t: 'p', x: 'O lúpulo é uma planta trepadeira; usam-se as suas flores em forma de cone. Ele dá **amargor e aroma** à cerveja, como um tempero.' },
+    { t: 'h', x: 'Duas substâncias, dois efeitos' },
+    { t: 'compare', a: { title: 'Alfa-ácidos', items: ['Trazem o **amargor**', 'Muito presentes no lúpulo de amargor'] }, b: { title: 'Óleos essenciais', items: ['Trazem o **aroma**', 'Muito presentes no lúpulo de aroma'] } },
+    { t: 'table', head: ['Tipo de lúpulo', 'Alfa-ácidos', 'Óleos essenciais', 'Serve para'], rows: [['De amargor', 'Muitos', 'Poucos', 'Amargor'], ['De aroma', 'Poucos', 'Muitos', 'Aroma']], cap: 'Um é o oposto do outro. Dica: o nome já diz o que cada lúpulo entrega.' },
+    { t: 'callout', kind: 'dica', x: 'Truque de memória: **Ó**leo = **Ó**dor (aroma). **Alfa-ácido** = **A**margor.' },
+    { t: 'h', x: 'Além do sabor' },
+    { t: 'list', items: [
+      '**Efeito bacteriostático**: inibe o crescimento de bactérias sem matá-las de imediato. Por isso é um conservante natural, e aparece em registros medievais europeus.',
+      '**Estabilidade coloidal**: contribui para o brilho da cerveja e para a qualidade da espuma.'
+    ] },
+    { t: 'h', x: 'A levedura' },
+    { t: 'p', x: 'A levedura é um **microrganismo unicelular do Reino Fungi**, ou seja, um fungo (não é planta, nem bactéria). Ela consome os açúcares do mosto e produz **álcool e gás carbônico**. É também a levedura que separa as grandes famílias: as de **baixa fermentação** formam as **Lagers**; as de **alta fermentação** formam as **Ales**.' },
+    { t: 'glossary', items: [['Alfa-ácidos', 'Substâncias do lúpulo que causam o amargor.'], ['Óleos essenciais', 'Substâncias aromáticas do lúpulo.'], ['Bacteriostático', 'Que freia as bactérias sem matá-las de imediato.'], ['Estabilidade coloidal', 'Ajuda a manter o brilho e a espuma da cerveja.'], ['Fungo', 'Reino da levedura (e dos cogumelos).']] },
+    { t: 'callout', kind: 'curiosidade', x: 'A palavra estranha "Aspergillus" que aparece nas questões é o fungo do saquê, não da cerveja. Cada bebida tem o seu microrganismo.' },
+    { t: 'callout', kind: 'lembrar', x: '1) Lúpulo = tempero: alfa-ácidos dão amargor, óleos essenciais dão aroma. 2) Também conserva (bacteriostático) e dá brilho e espuma. 3) A levedura é um fungo que faz álcool e gás; define Ales e Lagers.' }
+  ],
+
+  /* ========================= cer-3 · Ales, Lagers e Lambics ========================= */
+  'cer-3': [
+    { t: 'p', x: 'Duas cervejas com os mesmos ingredientes podem ser muito diferentes só pela levedura e pelo jeito de fermentar. Essa é a chave das três grandes famílias.' },
+    { t: 'compare', a: { title: 'Ale (alta fermentação)', items: ['Levedura **Saccharomyces cerevisiae**', 'A levedura trabalha subindo, formando camada na superfície', 'Perfil **mais frutado e complexo**, em geral'] }, b: { title: 'Lager (baixa fermentação)', items: ['A levedura se **deposita no fundo** ao fim da fermentação', 'Perfil **limpo e fresco**', 'Maturação por semanas ou meses em temperatura bem baixa'] } },
+    { t: 'p', x: 'Por que as Ales costumam ser mais frutadas? Elas fermentam em temperaturas mais altas (em geral entre 15 e 25 °C), o que favorece ésteres, aromas que lembram frutas.' },
+    { t: 'h', x: 'Lager: a cerveja guardada' },
+    { t: 'p', x: 'O nome vem do alemão **lagern** (armazenar): a cerveja é guardada fria para amadurecer. Guardar a cerveja em local frio já era prática medieval; a **Pilsen**, lager clara de enorme influência, nasceu em **Plzeň**, na República Tcheca, em 1842.' },
+    { t: 'fig', src: 'cerveja/tanques-lager.jpg', alt: 'Corredor de pedra com grandes tanques horizontais claros empilhados', cap: 'Tanques de maturação de uma cervejaria em Třeboň (República Tcheca): é aqui que a Lager repousa, fria, por semanas.', credit: 'Czeva (Wikimedia Commons)', lic: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Lager_tanks_-_T%C5%99ebo%C5%88_brewery.jpg' },
+    { t: 'h', x: 'Lambic: a fermentação espontânea' },
+    { t: 'p', x: 'A **Lambic** é a cerveja típica de **Bruxelas, na Bélgica, e arredores**. É uma cerveja ácida. Em vez de uma levedura escolhida, a fermentação é **espontânea**: bactérias e leveduras selvagens do ambiente (da própria cervejaria e do entorno) fazem o trabalho. É uma tradição de séculos, muito anterior a Pasteur.' },
+    { t: 'fig', src: 'cerveja/barris-lambic.jpg', alt: 'Corredor de uma cervejaria com fileiras de barris de madeira empilhados', cap: 'Barris de madeira na cervejaria Cantillon, em Bruxelas, produtora de Lambic.', credit: 'Ekrem Canli (Wikimedia Commons)', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Brasserie_Cantillon%E2%80%99s_wooden_casks.jpg' },
+    { t: 'table', head: ['Família', 'Fermentação', 'Perfil', 'Pista de origem'], rows: [['Ale', 'Alta: levedura sobe', 'Frutado e complexo', 'Muitos países'], ['Lager', 'Baixa: levedura decanta; maturação fria', 'Limpo e fresco', 'A Pilsen nasceu em Plzeň (Rep. Tcheca)'], ['Lambic', 'Espontânea, microrganismos do ambiente', 'Ácido', 'Bruxelas (Bélgica)']] },
+    { t: 'glossary', items: [['Alta fermentação', 'Levedura que forma camada espessa na superfície.'], ['Baixa fermentação', 'Levedura que decanta no fim da fermentação.'], ['Fermentação espontânea', 'Sem levedura escolhida: microrganismos do ambiente fermentam.'], ['Lagern', 'Armazenar, em alemão: origem do nome Lager.']] },
+    { t: 'callout', kind: 'lembrar', x: '1) Ale: levedura Saccharomyces cerevisiae, sobe, frutada. 2) Lager: levedura decanta, maturação fria, limpa; a Pilsen nasceu em Plzeň. 3) Lambic: fermentação espontânea, ácida, de Bruxelas.' }
+  ],
+
+  /* ========================= cer-4 · História da cerveja ========================= */
+  'cer-4': [
+    { t: 'p', x: 'A cerveja acompanha a humanidade há milhares de anos. Vamos viajar na linha do tempo, da Babilônia aos laboratórios do século XIX.' },
+    { t: 'table', head: ['Época', 'O que aconteceu'], rows: [
+      ['Antiguidade (Babilônia)', 'O **Código de Hamurabi**, um dos primeiros códigos de leis escritos, trazia regras sobre a cerveja.'],
+      ['Antiguidade (Roma)', 'Os romanos conheciam a cerveja, mas preferiam o **vinho**. Ela era apreciada sobretudo entre gauleses e germanos.'],
+      ['Idade Média', 'A água nem sempre era segura e a cerveja, por ser fervida, era uma opção mais segura. Os **monges** guardaram o conhecimento e criaram muitas receitas. O **lúpulo** aparece nos registros europeus e se espalha.'],
+      ['Século XIX', 'Na República Tcheca nasce a **Pilsen**. **Pasteur** estuda as leveduras.']
+    ], cap: 'Linha do tempo resumida, conferida em fontes abertas (como a Wikipedia).' },
+    { t: 'callout', kind: 'curiosidade', x: 'As cervejas antigas ainda **não usavam lúpulo**. Para dar sabor, usavam-se ervas, frutos e raízes.' },
+    { t: 'h', x: 'Por que tanta cerveja na Idade Média?' },
+    { t: 'p', x: 'Não é que a cerveja fosse "melhor que água": a água nem sempre era segura, e a cerveja passava por **fervura**, o que a deixava mais segura. Os monges, que detinham o conhecimento, aperfeiçoaram as receitas.' },
+    { t: 'h', x: 'Burton-on-Trent: a água rica em sulfatos' },
+    { t: 'p', x: 'A água de Burton-on-Trent é dura e rica em **sulfato de cálcio (gipsita)**, e os cervejeiros da cidade ficaram famosos por isso. Sulfatos costumam ser associados a um amargor mais seco e marcado, por isso essa água combina com cervejas lupuladas.' },
+    { t: 'steps', items: ['**Código de Hamurabi** regula a cerveja (Antiguidade).', '**Lúpulo** aparece nos registros europeus (Idade Média).', '**Pasteur** estuda as leveduras (século XIX).'], },
+    { t: 'callout', kind: 'dica', x: 'Para ordenar eventos nas questões, pense em três saltos: lei antiga, lúpulo medieval, ciência moderna.' },
+    { t: 'glossary', items: [['Código de Hamurabi', 'Conjunto de leis da Babilônia, um dos primeiros códigos escritos.'], ['Sulfatos', 'Sais da água de Burton, associados a um amargor mais seco e marcado.'], ['Pasteur', 'Cientista do século XIX que estudou as leveduras.']] },
+    { t: 'callout', kind: 'lembrar', x: '1) O Código de Hamurabi já trazia regras sobre a cerveja. 2) Cerveja antiga não tinha lúpulo; o lúpulo aparece na Idade Média. 3) No século XIX: Pilsen (Tchéquia) e os estudos de Pasteur.' }
+  ],
+
+  /* ========================= cer-5 · Escolas cervejeiras e Brasil ========================= */
+  'cer-5': [
+    { t: 'p', x: 'Uma **escola cervejeira** é um país ou região reconhecido por uma tradição e por influenciar o mundo. Quatro escolas marcam a cerveja que bebemos hoje.' },
+    { t: 'table', head: ['Escola', 'Marca principal'], rows: [
+      ['Alemanha (com a República Tcheca)', 'Tradição das Lagers. No esquema do curso, a República Tcheca, berço da Pilsen, está na área da escola alemã.'],
+      ['Bélgica', 'Tradição de cervejas de mosteiro, com destaque para as trapistas. Símbolo de diversidade e ousadia.'],
+      ['Inglaterra', 'O **pub** é parte central da cultura cervejeira. O movimento **CAMRA** (Campaign for Real Ale) defende as Ales tradicionais.'],
+      ['Estados Unidos', 'Forte movimento contemporâneo de cervejeiros caseiros e microcervejarias, que reinterpretou a cultura cervejeira.']
+    ], cap: 'Resumo didático da divisão usada no curso; existem outras formas de classificar.' },
+    { t: 'map', title: 'Berços de estilos clássicos', h: 320, pins: [
+      { n: 'Plzeň', lat: 49.7475, lon: 13.3776, note: 'Pilsen (Lager)' },
+      { n: 'Burton-on-Trent', lat: 52.8019, lon: -1.6416, note: 'água rica em sulfatos' },
+      { n: 'Bruxelas', lat: 50.8503, lon: 4.3517, note: 'Lambic' },
+      { n: 'Munique', lat: 48.1351, lon: 11.5820, note: 'Helles' },
+      { n: 'Dublin', lat: 53.3498, lon: -6.2603, note: 'Stout irlandesa' },
+      { n: 'Bamberg', lat: 49.8917, lon: 10.8918, note: 'Rauchbier (malte defumado)' },
+      { n: 'Colônia', lat: 50.9375, lon: 6.9603, note: 'Kölsch' },
+      { n: 'Düsseldorf', lat: 51.2277, lon: 6.7735, note: 'Altbier' }
+    ], cap: 'Plzeň, Burton e Bruxelas seguem o curso; os demais estilos são conhecimento geral de fontes abertas (BJCP, Wikipedia).' },
+    { t: 'h', x: 'E no Brasil?' },
+    { t: 'p', x: 'No Brasil, a cerveja **chegou com os europeus**. No fim do século XIX surgiram duas grandes marcas, **Brahma** (Rio de Janeiro) e **Antarctica** (São Paulo). Em 1999 elas se uniram e formaram a **AmBev**, que depois se juntou à belga Interbrew (2004) e, mais tarde, ao grupo **AB InBev**.' },
+    { t: 'fig', src: 'cerveja/cervejaria-manaus.jpg', alt: 'Prédio branco antigo de cervejaria com chaminé, visto do rio, em Manaus', cap: 'A antiga cervejaria Miranda Corrêa, em Manaus, vista do rio Negro.', credit: 'Porto Neto (Wikimedia Commons)', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Antiga_cervejaria_vista_do_rio_Negro.JPG' },
+    { t: 'compare', a: { title: 'Cerveja industrial', items: ['Grande escala', 'Foco em padrão e volume'] }, b: { title: 'Cerveja artesanal', items: ['Escala menor', 'Em geral, foco em ingredientes selecionados, produtos regionais e receitas autorais'] } },
+    { t: 'glossary', items: [['Escola cervejeira', 'Tradição de um país, reconhecida e influente.'], ['Trapista', 'Cerveja produzida em mosteiro trapista; a Bélgica é um dos países com esses mosteiros.'], ['CAMRA', 'Movimento inglês (Campaign for Real Ale) de defesa das Ales tradicionais.'], ['AmBev', 'Empresa criada em 1999 pela união de Brahma e Antarctica; hoje parte do grupo AB InBev.']] },
+    { t: 'callout', kind: 'lembrar', x: '1) Alemanha (com a Tchéquia), Bélgica, Inglaterra e EUA são as escolas. 2) Inglaterra: pubs e CAMRA; EUA: caseiros e microcervejarias. 3) No Brasil: Brahma + Antarctica = AmBev (1999), hoje parte do grupo AB InBev.' }
+  ],
+
+  /* ========================= cer-6 · Harmonizar com cerveja ========================= */
+  'cer-6': [
+    { t: 'p', x: 'Harmonizar é achar o **terceiro produto**: o resultado, na boca, que fica melhor do que a comida sozinha e a cerveja sozinha. Para isso, comida e cerveja precisam estar juntas na boca. Vamos aos quatro pilares.' },
+    { t: 'list', items: [
+      '**Equilíbrio de forças** (o pilar principal, segundo o curso): cerveja leve com prato leve; cerveja intensa com prato potente. Nenhum lado deve se sobrepor ao outro.',
+      '**Semelhança**: aromas parecidos se espelham. A **reação de Maillard** (dourar e tostar) dá notas caramelizadas e tostadas no prato, e o mesmo ocorre nos maltes da cerveja.',
+      '**Contraste**: o oposto equilibra. A **gordura** do prato é contrabalançada por amargor, álcool, acidez ou carbonatação.',
+      '**Complementação**: a cerveja traz algo que o prato não tem (e vice-versa), formando um sabor novo.'
+    ] },
+    { t: 'callout', kind: 'dica', x: 'Os pilares funcionam **juntos**. Comece pelo equilíbrio de forças e use os outros para refinar.' },
+    { t: 'h', x: 'A cor engana' },
+    { t: 'p', x: 'Cerveja escura é sempre pesada? Não. A cor vem da secagem, caramelização e tosta dos maltes, e **não indica corpo por si só**. Veja os números do guia BJCP 2021 (intervalos oficiais):' },
+    { t: 'bars', title: 'Teor alcoólico máximo do estilo (BJCP 2021)', data: [['Irish Stout (escura, SRM 25 a 40)', 5, '3,8 a 5%'], ['Munich Helles (clara, SRM 3 a 5)', 5.4, '4,7 a 5,4%'], ['Imperial Stout (escura, SRM 30 a 40)', 12, '8 a 12%']], max: 12, cap: 'Fonte: BJCP 2021. A barra vai até o limite superior do intervalo. Irish Stout é bem mais escura que a Helles e, mesmo assim, tem teor alcoólico parecido.' },
+    { t: 'fig', src: 'cerveja/copos-estilos.jpg', alt: 'Seis copos de cerveja de cores diferentes, do dourado ao preto, com garrafas ao fundo', cap: 'Da cerveja dourada à quase preta: a cor mostra o malte, não necessariamente o corpo.', credit: 'Personal Creations (Wikimedia Commons)', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Beer_in_glasses_and_steins.jpg' },
+    { t: 'h', x: 'Perfis e ideias de combinação' },
+    { t: 'pairs', items: [
+      { dish: 'Prato frito ou gorduroso', drink: 'Cerveja leve e bem carbonatada', why: 'Contraste: a carbonatação (e o amargor) limpam a gordura.' },
+      { dish: 'Prato intenso e untuoso', drink: 'Cerveja lupulada e amarga', why: 'Equilíbrio de forças: nela o lúpulo é o protagonista e pede comida de maior intensidade.' },
+      { dish: 'Sobremesa com cacau ou café', drink: 'Cerveja tostada', why: 'Semelhança: notas de cacau e café se espelham.' },
+      { dish: 'Prato gorduroso de sabor marcante', drink: 'Cerveja ácida e rústica', why: 'Contraste: a acidez refresca; o perfil é terroso, vinoso e balsâmico.' }
+    ] },
+    { t: 'table', head: ['Perfil da cerveja', 'Como é'], rows: [['Leves e refrescantes', 'Neutras, limpas e de final seco'], ['Tostadas', 'Notas de cacau e café'], ['Ácidas e rústicas', 'Notas terrosas, vinosas e balsâmicas'], ['Frutadas e condimentadas', 'Aromas vindos da fermentação ou de adições']], cap: 'Cada perfil orienta a escolha do prato. Os exemplos de pratos são sugestões para experimentar.' },
+    { t: 'callout', kind: 'lembrar', x: '1) O principal pilar é o equilíbrio de forças; os quatro são equilíbrio, semelhança, contraste e complementação. 2) Gordura pede amargor, álcool, acidez ou carbonatação. 3) Cor não é corpo: cerveja escura nem sempre é pesada.' }
+  ]
+
+});
+
+// ---- 59_CourseStudyHarmonizacao.js
+/**
+ * Conteúdo de estudo (a parte que ensina) das lições de Harmonização e de Queijos e vinhos.
+ * Fatos: material de aula (cartões de harmonização e queijos) reescritos com palavras próprias; princípios gerais de fonte aberta
+ * (Wikipedia, "Food and wine pairing"). Harmonização é opinião: tudo aqui são clássicos e tendências, não leis.
+ */
+(function () {
+  var FONTE = 'Fonte dos princípios gerais: Wikipedia, verbete Food and wine pairing (reescrito).';
+
+  CourseKit.study({
+
+    'har-1': [
+      { t: 'p', x: 'Já aconteceu de um vinho maravilhoso parecer **sumir** ao lado de um prato? Ou o contrário: um prato delicado ser engolido pelo vinho? Harmonizar é evitar isso e, com sorte, fazer os dois ficarem **melhores juntos**.' },
+      { t: 'h', x: 'Primeiro filtro: o peso' },
+      { t: 'p', x: 'Pense em **peso** como a sensação de leveza ou de riqueza na boca. Um carpaccio é leve; uma lasanha é pesada. O vinho também tem peso: Vinho Verde é leve, Cabernet Sauvignon é robusto. Quando os pesos se parecem, **nenhum ofusca o outro**.' },
+      { t: 'p', x: 'Dica de detetive: o peso do prato costuma vir do **sabor dominante**, muitas vezes o molho. Um frango grelhado simples é leve; o mesmo frango com molho cremoso fica bem mais pesado.' },
+      { t: 'scale', title: 'Do leve ao encorpado (exemplos de vinhos)', left: 'Mais leve', right: 'Mais encorpado', marks: [['Vinho Verde', 8], ['Chardonnay com barrica', 50], ['Cabernet Sauvignon', 92]], cap: 'Posições ilustrativas, só para dar a ideia de peso. Casar peso com peso é o primeiro passo.' },
+      { t: 'h', x: 'Dois caminhos: espelhar ou contrastar' },
+      { t: 'compare', a: { title: 'Congruência (espelhar)', items: ['Procura características parecidas entre vinho e prato', 'Exemplo: vinho terroso com prato terroso', 'Resultado: os dois se reforçam'] }, b: { title: 'Contraste (equilibrar)', items: ['Procura características opostas que se equilibram', 'Exemplo: vinho ácido e fresco com prato cremoso', 'Resultado: o frescor limpa a riqueza e a boca fica pronta para o próximo gole'] } },
+      { t: 'callout', kind: 'curiosidade', x: 'O mesmo prato pode funcionar pelos dois caminhos. Não existe uma única resposta certa. ' + FONTE },
+      { t: 'h', x: 'E o gosto de cada um?' },
+      { t: 'p', x: 'Harmonizar também é **preferência pessoal**, e as sugestões mudam com a cozinha de cada lugar e com os vinhos que você tem à mão. As orientações clássicas são um **ponto de partida**: elas deixam a experiência ainda mais especial, mas não são leis. Se você gostou, deu certo.' },
+      { t: 'glossary', items: [['Peso', 'Sensação de leveza ou riqueza de um prato ou de um vinho.'], ['Congruência', 'Combinar coisas parecidas, que se espelham.'], ['Contraste', 'Combinar coisas opostas, que se equilibram.']] },
+      { t: 'callout', kind: 'lembrar', x: '1) Case o peso do prato com o do vinho. 2) Espelhar ou contrastar: os dois caminhos valem. 3) As regras são ponto de partida; o gosto pessoal manda.' }
+    ],
+
+    'har-2': [
+      { t: 'p', x: 'Cada característica do vinho faz algo diferente com a comida. Quando você entende o **porquê**, não precisa decorar listas: dá para improvisar com segurança.' },
+      { t: 'h', x: 'Acidez: a faxina da boca' },
+      { t: 'p', x: 'A acidez do vinho **corta a gordura** e a riqueza do prato, e refresca a boca. Por isso brancos ácidos e espumantes vão tão bem com pratos cremosos ou fritos. Só há um cuidado: o vinho deve ser **pelo menos tão ácido quanto o prato**. Se o prato for muito ácido, um vinho pouco ácido parece fraco e magro.' },
+      { t: 'h', x: 'Tanino: precisa de companhia' },
+      { t: 'p', x: 'Tanino é aquela sensação de boca seca, típica de tintos jovens. **Proteína e gordura suavizam o tanino**; sem elas, ele parece mais seco e áspero. É a lógica clássica do tinto com carne.' },
+      { t: 'callout', kind: 'atencao', x: 'Óleos de peixe podem deixar um vinho muito tânico com gosto metálico. É um dos motivos pelos quais peixes costumam ir melhor com brancos ou tintos de pouco tanino.' },
+      { t: 'h', x: 'Doçura, pimenta e álcool' },
+      { t: 'p', x: 'A **doçura acalma a pimenta**. Já o **álcool alto reforça a ardência**: pimenta e álcool juntos esquentam a boca. Em pratos picantes, vinhos com menos álcool ou com um toque de doçura costumam ser mais gentis.' },
+      { t: 'p', x: 'Com sobremesa, a orientação clássica é: o vinho costuma precisar ser **mais doce do que a sobremesa**. Senão ele tende a parecer azedo e fraco.' },
+      { t: 'h', x: 'Sal e doce: o contraste clássico' },
+      { t: 'p', x: 'Sal e doçura se contrastam de forma deliciosa. O exemplo mais famoso é **queijo azul salgado com Vinho do Porto**.' },
+      { t: 'table', head: ['Componente', 'O que faz com o prato', 'Exemplo'], rows: [['Acidez', 'Corta a gordura, refresca', 'Espumante com prato rico'], ['Tanino', 'Fica mais macio com proteína e gordura', 'Tinto com carne'], ['Doçura', 'Acalma a pimenta; deve superar a da sobremesa', 'Vinho doce com sobremesa'], ['Álcool alto', 'Pode reforçar o ardor', 'Cuidado com pratos picantes'], ['Sal + doce', 'Contraste clássico', 'Queijo azul com Porto']], cap: FONTE },
+      { t: 'callout', kind: 'lembrar', x: '1) Acidez corta gordura. 2) Tanino pede proteína ou gordura. 3) Vinho doce precisa ser mais doce que a sobremesa; doçura acalma pimenta e álcool alto a reforça.' }
+    ],
+
+    'har-3': [
+      { t: 'p', x: 'Branco com peixe é um clássico antigo. Mas por quê? Porque brancos secos, frescos e frutados **respeitam a delicadeza** do peixe, enquanto a acidez acompanha o frescor do prato.' },
+      { t: 'h', x: 'Pratos leves e frutos do mar' },
+      { t: 'pairs', items: [
+        { dish: 'Sushi (Japão)', drink: 'Sauvignon Blanc ou Riesling seco', why: 'Seco e frutado, respeita a delicadeza do peixe.' },
+        { dish: 'Ceviche (Peru)', drink: 'Vinho Verde ou Sauvignon Blanc', why: 'Leve e cítrico, acompanha o frescor e a acidez.' },
+        { dish: 'Paella (Espanha)', drink: 'Albariño ou Verdejo', why: 'Prato espanhol com branco espanhol.' },
+        { dish: 'Camarões grelhados (Caribe)', drink: 'Chenin Blanc ou Viognier', why: 'Frutado, refresca com o toque de pimenta.' },
+        { dish: 'Carpaccio (Itália)', drink: 'Pinot Grigio italiano', why: 'Seco e mineral, realça a carne crua e o molho delicado.' },
+        { dish: 'Bacalhau à Gomes de Sá (Portugal)', drink: 'Alvarinho de Monção ou Encruzado', why: 'Escolha clássica: prato português, branco português.' }
+      ] },
+      { t: 'map', title: 'De onde vêm os pratos (cozinha de cada país)', h: 280, pins: [
+        { n: 'Peru', lat: -12.05, lon: -77.04, note: 'ceviche' },
+        { n: 'Espanha', lat: 39.47, lon: -0.38, note: 'paella' },
+        { n: 'Portugal', lat: 38.72, lon: -9.14, note: 'bacalhau à Gomes de Sá' },
+        { n: 'Itália', lat: 45.46, lon: 9.19, note: 'carpaccio' },
+        { n: 'Japão', lat: 35.68, lon: 139.69, note: 'sushi' }
+      ], cap: 'Os pontos marcam o país da cozinha, não o local exato de origem. Pratos regionais costumam ir bem com vinhos da própria região.' },
+      { t: 'h', x: 'Pratos ricos e cremosos' },
+      { t: 'p', x: 'Aqui o peso muda. Molhos cremosos pedem **brancos de mais corpo**, às vezes com passagem por carvalho (barrica).' },
+      { t: 'table', head: ['Prato', 'Branco clássico', 'Por quê'], rows: [['Lagosta à Thermidor (França)', 'Chardonnay com carvalho', 'Corpo à altura da riqueza do molho cremoso'], ['Pasta Alfredo (Itália)', 'Pinot Grigio ou Chardonnay pouco amadeirado', 'Corpo médio e boa acidez'], ['Frango à Califórnia (EUA)', 'Chardonnay californiano com toque amadeirado', 'Frango com frutas tropicais']] },
+      { t: 'h', x: 'E o tempero forte?' },
+      { t: 'p', x: 'Um **frango ao curry** (Índia) costuma ir bem com Gewürztraminer, que tem um toque de especiarias que acompanha o tempero intenso.' },
+      { t: 'callout', kind: 'dica', x: 'Fora de clássicos como estes, o gosto pessoal manda. Se um branco diferente agradou você com o prato, anote!' },
+      { t: 'glossary', items: [['Seco', 'Vinho sem açúcar perceptível.'], ['Carvalho / barrica', 'Madeira em que o vinho amadurece, que pode dar sabor amadeirado.']] },
+      { t: 'callout', kind: 'lembrar', x: '1) Peixes e frutos do mar: brancos secos, frescos e frutados. 2) Molho cremoso: branco de mais corpo, como Chardonnay com carvalho. 3) Pratos regionais, vinhos da região.' }
+    ],
+
+    'har-4': [
+      { t: 'p', x: 'Tinto com carne não é mágica: o tanino do tinto se **suaviza** com a proteína e a gordura da carne. E a mesma lógica de peso vale aqui: quanto mais rico o prato, mais estrutura o vinho precisa.' },
+      { t: 'h', x: 'Massas, molhos e queijo' },
+      { t: 'pairs', items: [
+        { dish: 'Bife à parmegiana', drink: 'Chianti ou Barbera', why: 'Corpo médio, vai bem com o molho de tomate e o queijo derretido.' },
+        { dish: 'Lasanha (Itália)', drink: 'Sangiovese ou Barolo', why: 'Acompanha as camadas de molho de carne e queijo.' }
+      ] },
+      { t: 'h', x: 'Pratos tradicionais e rústicos' },
+      { t: 'pairs', items: [
+        { dish: 'Coq au vin (França)', drink: 'Pinot Noir ou Borgonha', why: 'Realça o frango cozido lentamente com vinho tinto, cogumelos e ervas.' },
+        { dish: 'Feijoada (Brasil)', drink: 'Tannat brasileiro', why: 'Encara a riqueza do feijão preto com carne de porco.' },
+        { dish: 'Ratatouille (França)', drink: 'Grenache', why: 'Tinto suave e frutado: destaca os legumes assados e o molho de tomate.' }
+      ] },
+      { t: 'h', x: 'Carnes, churrasco e picantes' },
+      { t: 'table', head: ['Prato', 'Tinto clássico', 'Por quê'], rows: [['Hambúrguer clássico (EUA)', 'Merlot', 'Jovem e frutado, combina com a suculência e os condimentos'], ['Curry de cordeiro (Índia)', 'Syrah ou Shiraz', 'Especiarias e corpo médio realçam os sabores intensos'], ['Chili com carne (México/EUA)', 'Zinfandel ou Malbec', 'Equilibram o calor e os sabores robustos'], ['Costelas com barbecue (EUA)', 'Cabernet Sauvignon americano com carvalho', 'Acompanha o defumado e o adocicado do molho']] },
+      { t: 'callout', kind: 'atencao', x: 'Em pratos picantes, lembre que o álcool alto pode reforçar o ardor (veja a lição sobre o que o vinho faz com o prato). Os tintos acima são clássicos, não únicos.' },
+      { t: 'callout', kind: 'curiosidade', x: 'Uma tendência que aparece nos exemplos: pratos delicados e rústicos (coq au vin, ratatouille) vão com tintos mais macios e frutados; pratos ricos e intensos, com tintos mais estruturados.' },
+      { t: 'callout', kind: 'lembrar', x: '1) Proteína e gordura suavizam o tanino. 2) Prato mais rico, tinto com mais estrutura (Barolo, Tannat); prato mais delicado, tinto macio (Pinot Noir, Grenache). 3) Merlot, Zinfandel e Malbec costumam acompanhar pratos suculentos e picantes.' }
+    ],
+
+    'har-5': [
+      { t: 'p', x: 'Espumante não é só para brindar: a acidez e as bolhas costumam limpar a boca a cada gole, o que o torna uma opção **versátil** à mesa.' },
+      { t: 'fig', src: 'harmonizacao/espumante-tacas.jpg', alt: 'Taça de cristal lapidado com espumante amarelo-claro e bolhas', cap: 'As bolhas e a acidez limpam a boca: por isso o espumante equilibra pratos ricos e gordurosos.', credit: 'Jon Sullivan', lic: 'Domínio público', url: 'https://commons.wikimedia.org/wiki/File:Champagne_flutes_glasses_bubbles.jpg' },
+      { t: 'h', x: 'Os princípios' },
+      { t: 'list', items: ['**Acidez:** equilibra pratos ricos e gordurosos.', '**Corpo:** espumante leve com prato leve; encorpado com prato substancial.', '**Complexidade:** espumantes mais complexos acompanham pratos sofisticados.', '**Doçura:** a doçura do espumante deve combinar com a do prato ou da sobremesa.', '**Textura e temperatura:** a textura do prato influencia a escolha; sirva na temperatura adequada.'] },
+      { t: 'compare', a: { title: 'Prosecco (leve)', items: ['Aperitivo e refeições leves', 'Canapés, bruschettas e crostini', 'Ostras, camarões grelhados, ceviche', 'Massas leves e antipastos', 'Saladas cítricas, sushi e frutas frescas'] }, b: { title: 'Champanhe (encorpado)', items: ['Lagosta e camarão', 'Sushi e pato à Pequim', 'Pratos picantes, como a cozinha tailandesa ou indiana', 'Risoto de cogumelos', 'Amêndoas torradas'] } },
+      { t: 'p', x: 'No caso dos queijos, o espumante também é coringa: ele aparece entre as opções tanto para queijos de crosta branca quanto para os azuis (veja a lição sobre queijos).' },
+      { t: 'callout', kind: 'dica', x: 'Sushi e sashimi com espumante leve é uma escolha que costuma surpreender: realça a delicadeza do peixe.' },
+      { t: 'glossary', items: [['Aperitivo', 'O que se serve antes da refeição, para abrir o apetite.'], ['Efervescência', 'As bolhas do espumante.']] },
+      { t: 'callout', kind: 'lembrar', x: '1) Acidez e bolhas equilibram a gordura. 2) Leve com leve (Prosecco), encorpado com substancial (champanhe). 3) Alinhe a doçura do espumante à do prato.' }
+    ],
+
+    'har-6': [
+      { t: 'p', x: 'Sobremesa e vinho doce são parceiros, mas há um detalhe: o vinho costuma precisar ser **mais doce do que a sobremesa**. Senão ele tende a parecer azedo e sem graça.' },
+      { t: 'h', x: 'Princípios para os doces' },
+      { t: 'list', items: ['**Doçura:** o vinho deve ser mais doce do que a sobremesa.', '**Acidez:** o frescor equilibra a riqueza do doce.', '**Sabores e aromas:** devem se complementar e se alinhar.', '**Texturas:** o contraste pode melhorar a experiência.', '**Intensidade:** vinho e prato com intensidade parecida.', '**Momento:** costuma ser no final da refeição.'] },
+      { t: 'table', head: ['Vinho', 'Como é', 'Combina com'], rows: [['Botritizado (ex.: Sauternes)', 'Sabores complexos de mel e frutas secas', 'Queijos azuis, foie gras, sobremesas de frutas e patês'], ['Colheita tardia', 'Equilibra acidez e doçura (ex.: Riesling)', 'Frutas frescas, sobremesas de frutas e queijos de cabra'], ['Ice Wine', 'Uvas congeladas: doçura intensa e sabor frutado', 'Sobremesas de frutas, queijos suaves e frutas frescas'], ['Vin Santo', 'Amendoado, notas de caramelo', 'Biscotti, sobremesas com nozes e queijos curados'], ['Vinho do Porto', 'Fortificado, versátil', 'Queijos duros, chocolate, frutas secas e carnes defumadas']] },
+      { t: 'callout', kind: 'curiosidade', x: 'O Vin Santo é muito apreciado na Toscana com os biscoitos cantuccini e também com sobremesas como o tiramisù.' },
+      { t: 'p', x: 'Repare no sal contra o doce: **queijo azul** com Sauternes ou com Porto é um clássico de contraste (salgado e doce). O Porto é tão versátil que pode vir **antes, durante ou depois** da refeição. ' + FONTE },
+      { t: 'callout', kind: 'lembrar', x: '1) Vinho mais doce que a sobremesa. 2) Botritizado com azuis e patês; colheita tardia com frutas; Vin Santo com cantuccini. 3) Porto com queijo duro e chocolate.' }
+    ],
+
+    'que-1': [
+      { t: 'p', x: 'Queijo e vinho é uma das duplas mais queridas. E o segredo é o mesmo de sempre: **casar a intensidade**. Queijo de sabor suave pede vinho leve; quanto mais intenso o queijo, mais corpo o vinho pede.' },
+      { t: 'h', x: 'Queijos frescos' },
+      { t: 'p', x: 'Ricota, minas, cottage, mascarpone e feta são **frescos**: produção simples e rápida, sabores suaves e delicados. O vinho ideal é um **branco leve e fresco**, como Sauvignon Blanc, Albariño ou Vinho Verde.' },
+      { t: 'h', x: 'Massa filada' },
+      { t: 'p', x: 'Aqui o truque está na produção: depois de separar o soro, a massa é **mergulhada em água quente**, o que a deixa elástica. Mozzarella, caciocavallo e provolone são exemplos.' },
+      { t: 'fig', src: 'harmonizacao/mozzarella.jpg', alt: 'Mozzarella branca e macia, cortada ao meio, com duas maçãs ao fundo', cap: 'Mozzarella: queijo de massa filada, branco e de textura macia.', credit: 'Jon Sullivan', lic: 'Domínio público', url: 'https://commons.wikimedia.org/wiki/File:Mozzarella_cheese.jpg' },
+      { t: 'table', head: ['Tipo', 'Exemplos', 'Vinhos que costumam combinar'], rows: [['Fresco', 'Minas, ricota, cottage, mascarpone, feta', 'Branco leve e fresco: Sauvignon Blanc, Albariño, Vinho Verde'], ['Massa filada', 'Mozzarella, caciocavallo, provolone', 'Brancos não intensos: Sauvignon Blanc, Chardonnay sem barrica; Pinot Noir (tinto ou rosé)']], cap: 'Clássicos, não leis: o gosto pessoal também vale.' },
+      { t: 'callout', kind: 'atencao', x: 'O Chardonnay muda muito com a barrica. Sem barrica, é leve e vai bem com a massa filada; com barrica, é mais encorpado e combina com outros queijos (veja as próximas lições).' },
+      { t: 'glossary', items: [['Soro', 'Parte líquida que se separa da coalhada na produção do queijo.'], ['Massa filada', 'Queijo cuja massa é mergulhada em água quente e fica elástica.']] },
+      { t: 'callout', kind: 'lembrar', x: '1) Frescos: branco leve e fresco. 2) Massa filada: água quente dá a elasticidade; vai com brancos não intensos. 3) Pinot Noir (tinto ou rosé) também é opção.' }
+    ],
+
+    'que-2': [
+      { t: 'p', x: 'Crosta branca e veios azuis: dois queijos de **personalidade forte** e dois mundos de vinho.' },
+      { t: 'h', x: 'Crosta branca (brie, camembert)' },
+      { t: 'p', x: 'A crosta branca vem do fungo **Penicillium camemberti**. São queijos de massa mole e cremosa, como brie, camembert e coulommiers. Pedem **brancos de mais corpo e espumantes**; um Pinot Noir de clima quente, em versão tinta ou rosé, também é opção.' },
+      { t: 'fig', src: 'harmonizacao/queijos-crosta-branca.jpg', alt: 'Prato com camembert e brie de crosta branca e, à frente, um queijo de crosta alaranjada', cap: 'Camembert (atrás, à esquerda) e Brie (à direita) com a crosta branca e aveludada; o queijo alaranjado à frente é outro tipo de queijo, o Livarot.', credit: 'Benoît Prieur', lic: 'CC0 (domínio público)', url: 'https://commons.wikimedia.org/wiki/File:Une_assiette_de_fromages,_Brie_de_Meaux,_Livarot_et_Camembert_di_Bufala.jpg' },
+      { t: 'h', x: 'Queijos azuis' },
+      { t: 'p', x: 'São de massa mole e quebradiça, com **veios de fungos Penicillium** azulados ou esverdeados. O sabor é **salgado bem pronunciado**, às vezes picante. A dupla clássica são os **fortificados**: Porto, Jerez e Madeira. O sal do queijo contra a doçura do vinho é o contraste que funciona.' },
+      { t: 'fig', src: 'harmonizacao/queijo-azul.jpg', alt: 'Vitrine de loja com vários queijos azuis cortados, como Roquefort, Stilton e Danish Blue, e patês ao fundo', cap: 'Queijos azuis de vários países, com os veios azulados de Penicillium: Roquefort, Stilton, Danish Blue e outros.', credit: 'Maksym Kozlenko', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Blue_cheese_and_pate_selection.jpg' },
+      { t: 'compare', a: { title: 'Crosta branca', items: ['Brie, camembert, coulommiers', 'Fungo: Penicillium camemberti', 'Brancos de mais corpo e espumantes', 'Pinot Noir de clima quente (tinto ou rosé)'] }, b: { title: 'Azuis', items: ['Gorgonzola, roquefort, stilton', 'Veios de Penicillium azulados ou esverdeados', 'Fortificados: Porto, Jerez e Madeira', 'Espumantes e tintos frutados, como Zinfandel e Cabernet Sauvignon'] } },
+      { t: 'callout', kind: 'dica', x: 'Na dúvida, o espumante aparece como opção nos dois grupos, tanto para crosta branca quanto para azuis.' },
+      { t: 'callout', kind: 'lembrar', x: '1) Crosta branca vem do Penicillium camemberti; pede brancos de corpo e espumantes. 2) Azuis são salgados e às vezes picantes; o clássico é fortificado. 3) Zinfandel e Cabernet são os tintos frutados citados para os azuis.' }
+    ],
+
+    'que-3': [
+      { t: 'p', x: 'Aqui entram os queijos que **maturam**. Quanto mais tempo de maturação, mais intenso o sabor, e mais estrutura o vinho precisa ter.' },
+      { t: 'h', x: 'Pasta semidura' },
+      { t: 'p', x: 'Maturam, em geral, de **3 a 12 meses**. A massa é um pouco mais resistente, maleável e elástica. Exemplos: gouda, cheddar inglês, emmental, edam e gruyère (a classificação varia de uma fonte para outra).' },
+      { t: 'list', items: ['**Semiduro jovem:** brancos encorpados, como Chardonnay com barrica, ou tintos leves, como Pinot Noir.', '**Semiduro mais maturado:** tintos frutados de corpo médio, como Syrah e Merlot; Cabernet Sauvignon também serve.'] },
+      { t: 'h', x: 'Pasta dura' },
+      { t: 'p', x: 'A produção é parecida; o que muda é o **tempo de maturação**, maior. Parmigiano-reggiano, pecorino romano, grana padano e manchego são exemplos. Costumam pedir **tintos mais robustos**: Barbera, Sangiovese e Montepulciano d\'Abruzzo; Cabernet Sauvignon e Merlot também aparecem.' },
+      { t: 'scale', title: 'Maturação do queijo e corpo do vinho', left: 'Queijo jovem: vinho mais leve', right: 'Queijo maturado: vinho mais robusto', marks: [['Semiduro jovem', 20], ['Semiduro maturado', 55], ['Pasta dura', 88]], cap: 'Ideia geral: mais maturação, mais intensidade e mais corpo no vinho. Posições ilustrativas.' },
+      { t: 'table', head: ['Queijo', 'Exemplos', 'Vinhos que costumam combinar'], rows: [['Semiduro jovem', 'Gouda, cheddar, emmental, edam, gruyère', 'Chardonnay com barrica ou Pinot Noir'], ['Semiduro mais maturado', 'Os mesmos queijos, com mais tempo de cura', 'Syrah, Merlot, Cabernet Sauvignon'], ['Pasta dura', 'Parmigiano, pecorino romano, grana padano, manchego', 'Barbera, Sangiovese, Montepulciano d\'Abruzzo']] },
+      { t: 'callout', kind: 'curiosidade', x: 'Em geral, o que mais separa semiduros e duros é o tempo de maturação; a classificação varia de uma fonte para outra.' },
+      { t: 'callout', kind: 'lembrar', x: '1) Semidura: 3 a 12 meses. 2) Jovem pede Chardonnay de barrica ou Pinot Noir; maturado pede tintos frutados de corpo médio. 3) Pasta dura pede tintos robustos como Barbera e Sangiovese.' }
+    ],
+
+    'que-4': [
+      { t: 'p', x: 'Hora de juntar tudo: a regra de bolso é **quanto mais intenso e maturado o queijo, mais corpo e estrutura o vinho pede**. Frescos costumam ficar com brancos leves; azuis, com fortificados.' },
+      { t: 'table', head: ['Queijo', 'Vinho que costuma combinar'], rows: [['Frescos (ricota, mascarpone)', 'Vinho Verde, Albariño, Sauvignon Blanc'], ['Massa filada (mozzarella)', 'Chardonnay sem barrica; Pinot Noir (tinto ou rosé)'], ['Crosta branca (brie, camembert)', 'Brancos de corpo, espumantes'], ['Azuis (gorgonzola, roquefort)', 'Porto, Jerez, Madeira; espumantes; Zinfandel'], ['Semiduros jovens', 'Chardonnay com barrica, Pinot Noir'], ['Semiduros maturados', 'Syrah, Merlot, Cabernet Sauvignon'], ['Pasta dura (parmigiano, pecorino)', 'Barbera, Sangiovese, Montepulciano d\'Abruzzo']], cap: 'Clássicos, não leis. Teste e anote o que você gostou.' },
+      { t: 'p', x: 'Repare que a tabela segue uma lógica, não é uma lista para decorar: da esquerda para a direita, o queijo ganha intensidade e o vinho ganha corpo. Se você esquecer um par, pergunte-se: **qual é o peso desse queijo?**' },
+      { t: 'h', x: 'Os coringas' },
+      { t: 'compare', a: { title: 'Vinhos que aparecem em mais de um grupo', items: ['**Espumante:** crosta branca e azuis', '**Chardonnay:** sem barrica (massa filada) e com barrica (semiduro jovem)', '**Pinot Noir:** massa filada, crosta branca e semiduro jovem', '**Cabernet Sauvignon:** azuis, semiduros maturados e pasta dura'] }, b: { title: 'Pares fáceis de lembrar', items: ['Ricota com Albariño', 'Pecorino romano com Sangiovese', 'Roquefort com Jerez ou Madeira', 'Gorgonzola com Porto'] } },
+      { t: 'callout', kind: 'dica', x: 'Para memorizar: pense em uma escada. Do queijo mais fresco ao mais maturado, o vinho vai de branco leve a branco encorpado, a tinto frutado e a tinto robusto. Os azuis são a exceção: pedem contraste com um fortificado.' },
+      { t: 'callout', kind: 'lembrar', x: '1) Fresco: branco leve. 2) Azul: fortificado. 3) Pasta dura: tinto robusto. O resto está entre eles.' }
+    ]
+
+  });
 })();
 
 // ---- 60_Stats.js
@@ -31717,6 +32177,76 @@ var Util2 = { norm: function (s) { return String(s || '').toLowerCase().normaliz
 
   <script>
 /* ============================================================
+   Conteúdo de estudo das lições do Curso (a parte que ensina, antes das perguntas).
+   Cada lição pode ter uma lista de blocos: o servidor entrega em course.lesson (campo study) e este arquivo desenha.
+   Tipos: p (parágrafo), h (subtítulo), list, steps, callout, table, compare, pairs, glossary, bars (gráfico de barras),
+   scale (escala com marcações), fig (imagem com crédito), map (mapa com pontos), video.
+   **negrito** funciona em qualquer texto. Imagens ficam em midia/ (fontes abertas, com crédito e licença em cada bloco).
+   ============================================================ */
+var CourseStudy = {
+  fmt: function (s) { return esc(s == null ? '' : s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); },
+  media: function (src) { return /^https?:/.test(src) ? src : (window.WSL_ASSETS || '') + 'midia/' + src; },
+  KINDS: { dica: 'Dica', atencao: 'Atenção', curiosidade: 'Curiosidade', lembrar: 'Para lembrar' },
+  block: function (b) {
+    var F = CourseStudy.fmt;
+    switch (b.t) {
+      case 'h': return '<h3 class="cs-h">' + F(b.x) + '</h3>';
+      case 'p': return '<p class="cs-p">' + F(b.x) + '</p>';
+      case 'list': return '<ul class="cs-list">' + (b.items || []).map(function (i) { return '<li>' + F(i) + '</li>'; }).join('') + '</ul>';
+      case 'steps': return '<ol class="cs-steps">' + (b.items || []).map(function (i) { return '<li>' + F(i) + '</li>'; }).join('') + '</ol>';
+      case 'callout': return '<div class="cs-callout ' + esc(b.kind || 'dica') + '"><b>' + esc(CourseStudy.KINDS[b.kind || 'dica'] || 'Dica') + '</b> ' + F(b.x) + '</div>';
+      case 'table': return '<div class="cs-table-wrap"><table class="cs-table"><thead><tr>' + (b.head || []).map(function (h) { return '<th>' + F(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        (b.rows || []).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + F(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (b.cap ? '<div class="cs-cap">' + F(b.cap) + '</div>' : '');
+      case 'compare': return '<div class="cs-compare">' + [b.a, b.b].map(function (c) {
+        c = c || {}; return '<div class="cs-col"><div class="cs-col-t">' + F(c.title) + '</div><ul class="cs-list">' + (c.items || []).map(function (i) { return '<li>' + F(i) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
+      case 'pairs': return '<div class="cs-pairs">' + (b.items || []).map(function (p) {
+        return '<div class="cs-pair"><div class="cs-pair-dish">' + F(p.dish) + '</div><div class="cs-pair-arrow" aria-hidden="true">+</div><div class="cs-pair-wine">' + F(p.drink) + '</div>' + (p.why ? '<div class="cs-pair-why">' + F(p.why) + '</div>' : '') + '</div>'; }).join('') + '</div>';
+      case 'glossary': return '<dl class="cs-gloss">' + (b.items || []).map(function (g) { return '<dt>' + F(g[0]) + '</dt><dd>' + F(g[1]) + '</dd>'; }).join('') + '</dl>';
+      case 'bars': {
+        var data = b.data || [], max = b.max || Math.max.apply(null, data.map(function (d) { return Number(d[1]) || 0; })) || 1;
+        return '<div class="cs-chart"><div class="cs-chart-t">' + F(b.title) + '</div>' + data.map(function (d) {
+          var v = Number(d[1]) || 0;
+          return '<div class="cs-bar"><div class="cs-bar-l">' + F(d[0]) + '</div><div class="cs-bar-track"><div class="cs-bar-fill" style="width:' + Math.max(2, Math.min(100, v / max * 100)).toFixed(1) + '%"></div></div><div class="cs-bar-v">' + esc(String(d[2] != null ? d[2] : v + (b.unit || ''))) + '</div></div>'; }).join('') +
+          (b.cap ? '<div class="cs-cap">' + F(b.cap) + '</div>' : '') + '</div>';
+      }
+      case 'scale': return '<div class="cs-chart"><div class="cs-chart-t">' + F(b.title) + '</div><div class="cs-scale"><div class="cs-scale-track"></div>' + (b.marks || []).map(function (m) {
+        return '<div class="cs-mark" style="left:' + Math.max(0, Math.min(100, Number(m[1]) || 0)) + '%"><span class="cs-dot"></span><span class="cs-mark-l">' + F(m[0]) + '</span></div>'; }).join('') + '</div>' +
+        '<div class="cs-scale-ends"><span>' + F(b.left) + '</span><span>' + F(b.right) + '</span></div>' + (b.cap ? '<div class="cs-cap">' + F(b.cap) + '</div>' : '') + '</div>';
+      case 'fig': return '<figure class="cs-fig"><img loading="lazy" alt="' + esc(b.alt || '') + '" src="' + esc(CourseStudy.media(b.src)) + '"><figcaption>' + F(b.cap) +
+        (b.credit ? ' <span class="cs-credit">Imagem: ' + (b.url && /^https?:/.test(b.url) ? '<a href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.credit) + '</a>' : esc(b.credit)) + (b.lic ? ' · ' + esc(b.lic) : '') + '</span>' : '') + '</figcaption></figure>';
+      case 'map': return '<div class="cs-chart"><div class="cs-chart-t">' + F(b.title) + '</div><div class="cs-map" style="height:' + (Number(b.h) || 280) + 'px" data-pins="' + esc(JSON.stringify(b.pins || [])) + '"></div><ul class="cs-legend">' + (b.pins || []).map(function (p) { return '<li><b>' + esc(p.n) + '</b>' + (p.note ? ' — ' + esc(p.note) : '') + '</li>'; }).join('') + '</ul>' + (b.cap ? '<div class="cs-cap">' + F(b.cap) + '</div>' : '') + '</div>';
+      case 'video': return '<figure class="cs-fig"><video controls preload="none" playsinline' + (b.poster ? ' poster="' + esc(CourseStudy.media(b.poster)) + '"' : '') + ' src="' + esc(CourseStudy.media(b.src)) + '"></video><figcaption>' + F(b.cap) + '</figcaption></figure>';
+      default: return '';
+    }
+  },
+  render: function (blocks) {
+    if (!blocks || !blocks.length) return '';
+    return '<article class="cs-article">' + blocks.map(CourseStudy.block).join('') + '</article>';
+  },
+  /** Depois de inserir o HTML: desenha os mapas (Leaflet) dos blocos "map". */
+  mount: function (root) {
+    if (!root) return;
+    root.querySelectorAll('.cs-map').forEach(function (el) {
+      if (el.getAttribute('data-ready')) return;
+      el.setAttribute('data-ready', '1');
+      var pins = []; try { pins = JSON.parse(el.getAttribute('data-pins') || '[]'); } catch (e) { pins = []; }
+      var map = MapUI.create(el); if (!map || !pins.length) return;
+      var pts = [];
+      pins.forEach(function (p) {
+        if (typeof p.lat !== 'number' || typeof p.lon !== 'number') return;
+        pts.push([p.lat, p.lon]);
+        L.circleMarker([p.lat, p.lon], { radius: 7, color: MapUI.color(), weight: 2, fillColor: MapUI.color(), fillOpacity: .75 }).addTo(map)
+          .bindTooltip(p.n + (p.note ? ' — ' + p.note : ''), { permanent: pins.length <= 6, direction: 'top', offset: [0, -6] });
+      });
+      if (pts.length === 1) map.setView(pts[0], 7); else if (pts.length) map.fitBounds(pts, { padding: [28, 28], maxZoom: 7 });
+      setTimeout(function () { map.invalidateSize(); }, 150);
+    });
+  }
+};
+</script>
+
+  <script>
+/* ============================================================
    Curso: trilha de lições curtas (Bordeaux é a unidade-piloto).
    #/curso → trilha · #/curso/licao/ID · #/curso/revisao · #/curso/desafio/UNIDADE
    O servidor entrega a lição com as respostas certas; a correção é imediata no navegador e o resultado (course.finish)
@@ -31755,7 +32285,7 @@ Pages.course = {
           var open = l.status !== 'locked';
           html += '<' + (open ? 'a href="#/curso/licao/' + esc(l.id) + '"' : 'div') + ' class="course-node ' + l.status + '"><span class="dot">' + (l.status === 'done' ? '✓' : i + 1) + '</span>' +
             '<span class="txt"><span class="nm">' + esc(l.title) + '</span><span class="sub">' + (l.status === 'done' ? 'Concluída' + (l.best_score !== null ? ' · melhor nota ' + l.best_score + '%' : '') : l.status === 'open' ? plural(l.questions, 'pergunta', 'perguntas') : 'Bloqueada') +
-            ' · <span class="course-lv">' + esc(CourseUI.LEVEL[l.level] || '') + '</span></span></span></' + (open ? 'a' : 'div') + '>';
+            (l.study ? ' · com estudo' : '') + ' · <span class="course-lv">' + esc(CourseUI.LEVEL[l.level] || '') + '</span></span></span></' + (open ? 'a' : 'div') + '>';
         });
         var ch = u.challenge;
         html += '<' + (ch.status === 'open' ? 'a href="#/curso/desafio/' + esc(u.id) + '"' : 'div') + ' class="course-node ' + (ch.status === 'open' ? 'open' : 'locked') + '"><span class="dot">★</span><span class="txt"><span class="nm">Desafio da unidade</span><span class="sub">' +
@@ -31791,7 +32321,7 @@ var CourseRun = {
   box: function () { return document.getElementById('crun'); },
   top: function () {
     var S = CourseRun.S(), n = S.lesson.questions.length;
-    return '<div class="course-top"><a href="#/curso" class="muted small">← Sair</a><span class="small muted">' + esc(S.lesson.title) + (S.lesson.level ? ' · ' + esc(CourseUI.LEVEL[S.lesson.level] || '') : '') + '</span></div>' +
+    return '<div class="course-top"><a href="#/curso" class="muted small">← Sair</a>' + (S.lesson.study && S.lesson.study.length && S.i >= 0 ? '<button class="btn small" data-action="c-reread">Reler a lição</button>' : '') + '<span class="small muted">' + esc(S.lesson.title) + (S.lesson.level ? ' · ' + esc(CourseUI.LEVEL[S.lesson.level] || '') : '') + '</span></div>' +
       Components.meter(Math.round(Math.max(S.i, 0) / n * 100));
   },
   draw: function () {
@@ -31805,10 +32335,11 @@ var CourseRun = {
       return;
     }
     if (S.i < 0) {
-      box.innerHTML = CourseRun.top() + '<section class="panel" style="margin-top:14px"><div class="eyebrow">Antes de começar</div><h2 class="serif" style="margin:6px 0 10px">' + esc(S.lesson.title) + '</h2>' +
-        (S.lesson.tip ? '<div class="course-tip">' + esc(S.lesson.tip) + '</div>' : '') +
+      box.innerHTML = CourseRun.top() + '<section class="panel" style="margin-top:14px"><div class="eyebrow">' + (S.lesson.study && S.lesson.study.length ? 'Estude primeiro' : 'Antes de começar') + '</div><h2 class="serif" style="margin:6px 0 10px">' + esc(S.lesson.title) + '</h2>' +
+        (S.lesson.tip ? '<div class="course-tip">' + esc(S.lesson.tip) + '</div>' : '') + CourseStudy.render(S.lesson.study) +
         '<p class="small muted">' + plural(S.lesson.questions.length, 'pergunta', 'perguntas') + '. Errar não tira nada: a pergunta errada volta amanhã para você fixar.</p>' +
-        '<div class="btn-row"><button class="btn primary" data-action="c-start">Começar</button></div></section>';
+        '<div class="btn-row"><button class="btn primary" data-action="c-start">' + (S.lesson.study && S.lesson.study.length ? 'Pronto, vamos às perguntas' : 'Começar') + '</button></div></section>';
+      CourseStudy.mount(box);
       return;
     }
     var q = S.lesson.questions[S.i];
@@ -31829,7 +32360,7 @@ var CourseRun = {
       S.q.next = 0;
       body = '<div id="co-slots"></div><div id="co-pool" class="course-pool">' + S.q.pool.map(function (t, i) { return '<button class="course-opt" data-action="c-ord" data-i="' + i + '">' + esc(t) + '</button>'; }).join('') + '</div>';
     }
-    box.innerHTML = CourseRun.top() + '<section class="panel" style="margin-top:14px"><div class="eyebrow">' + (S.practice ? 'Para fixar · ' : 'Pergunta ') + (S.i + 1) + ' de ' + S.lesson.questions.length + '</div>' +
+    box.innerHTML = CourseRun.top() + '<div id="creread"></div><section class="panel" style="margin-top:14px"><div class="eyebrow">' + (S.practice ? 'Para fixar · ' : 'Pergunta ') + (S.i + 1) + ' de ' + S.lesson.questions.length + '</div>' +
       '<h2 class="serif" style="margin:8px 0 14px;font-size:1.5rem;line-height:1.2">' + esc(q.q) + '</h2>' + (q.t === 'order' ? '<p class="small muted" style="margin:-8px 0 12px">Toque nos itens na ordem certa.</p>' : '') + body + '<div id="cfb"></div></section>';
   },
   feedback: function (ok) {
@@ -31864,6 +32395,12 @@ var CourseRun = {
 function courseActions() {
   return {
     'c-practice': function () { var S = CourseRun.S(); S.i = 0; CourseRun.draw(); },
+    'c-reread': function () {
+      var S = CourseRun.S(), el = document.getElementById('creread'); if (!el) return;
+      if (el.innerHTML) { el.innerHTML = ''; return; }
+      el.innerHTML = '<section class="panel cs-reread"><div class="eyebrow">' + esc(S.lesson.title) + '</div>' + CourseStudy.render(S.lesson.study) + '</section>';
+      CourseStudy.mount(el);
+    },
     'c-start': function () { var S = CourseRun.S(); S.i = 0; CourseRun.draw(); },
     'c-pick': function (btn) {
       var S = CourseRun.S(); if (S.q.answered) return;
