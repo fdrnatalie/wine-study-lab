@@ -295,13 +295,13 @@ test('curso: trilha, lição, pontos, sequência e revisão — progresso pessoa
   assert.strictEqual(post('course.finish', { lesson_id: 'bdx-2', results: [{ id: 'bdx-2-1', ok: true }] }, ana.token).ok, false);
   const l1 = ok(post('course.lesson', { id: 'bdx-1' }, ana.token));
   assert.strictEqual(l1.questions.length, 6);
-  // erra 1 de 6 (83%): conclui, 5 acertos = 15 XP + 6 de bônus, e a errada vai para a revisão
+  // erra 1 de 6 (83%): conclui, 5 acertos = 15 XP + 1 por tentar + 6 de bônus, e a errada vai para a revisão
   const res = l1.questions.map((q, i) => ({ id: q.id, ok: i !== 0 }));
   const r = ok(post('course.finish', { lesson_id: 'bdx-1', results: res }, ana.token));
-  assert.ok(r.passed && r.score === 83 && r.xp === 21 && r.streak === 1 && r.to_review === 1 && r.next.id === 'bdx-2');
+  assert.ok(r.passed && r.score === 83 && r.xp === 22 && r.streak === 1 && r.to_review === 1 && r.next.id === 'bdx-2');
   const g1 = ok(post('course.get', {}, ana.token));
   assert.deepStrictEqual(g1.units[0].lessons.slice(0, 2).map((l) => l.status), ['done', 'open']);
-  assert.strictEqual(g1.stats.xp, 21);
+  assert.strictEqual(g1.stats.xp, 22);
   assert.strictEqual(g1.review_due, 0);   // volta só amanhã
   // respostas de outra lição ou ids inventados são recusados
   assert.strictEqual(post('course.finish', { lesson_id: 'bdx-2', results: [{ id: 'bdx-1-1', ok: true }] }, ana.token).ok, false);

@@ -144,7 +144,7 @@ var Course = (function () {
 
       // Pontos: 3 por acerto, +6 por concluir uma lição (a primeira vez ou melhorando a nota).
       var firstPass = isLesson && passed && !(prog[kind] || {}).completed_day;
-      var xp = right * 3 + (firstPass ? 6 : 0);
+      var xp = right * 3 + (results.length - right) + (firstPass ? 6 : 0);   // tentar também vale ponto: 1 por erro
       if (isLesson) {
         var p = prog[kind];
         var patch = { best_score: Math.max(score, p ? p.best_score || 0 : 0), attempts: (p ? p.attempts || 0 : 0) + 1, xp: (p ? p.xp || 0 : 0) + xp };
