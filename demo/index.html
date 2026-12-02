@@ -23753,7 +23753,7 @@ var Course = (function () {
 
       // Pontos: 3 por acerto, +6 por concluir uma lição (a primeira vez ou melhorando a nota).
       var firstPass = isLesson && passed && !(prog[kind] || {}).completed_day;
-      var xp = right * 3 + (firstPass ? 6 : 0);
+      var xp = right * 3 + (results.length - right) + (firstPass ? 6 : 0);   // tentar também vale ponto: 1 por erro
       if (isLesson) {
         var p = prog[kind];
         var patch = { best_score: Math.max(score, p ? p.best_score || 0 : 0), attempts: (p ? p.attempts || 0 : 0) + 1, xp: (p ? p.xp || 0 : 0) + xp };
@@ -31855,7 +31855,7 @@ var CourseRun = {
     else actions = '<a class="btn primary" href="#/curso">Voltar à trilha</a>';
     box.innerHTML = '<section class="panel" style="text-align:center;margin-top:14px"><div class="eyebrow">' + (isLesson ? (r.passed ? 'Lição concluída' : 'Quase lá') : esc(S.lesson.title)) + '</div>' +
       '<div class="serif" style="font-size:3.2rem;line-height:1.1;margin:8px 0">' + r.right + '<small style="font-size:1.4rem;color:var(--muted)">/' + r.total + '</small></div>' +
-      '<p class="muted" style="margin:0 0 14px">' + (isLesson && !r.passed ? 'Você já fixou ' + r.right + ' e o que ficou volta amanhã para você rever, sem pressa. Falta pouco: o mínimo para concluir é ' + r.pass_mark + '%. Releia a dica e tente de novo quando quiser.' : r.unit_done ? 'Você terminou todas as lições da unidade! O desafio está liberado.' : r.right === r.total ? 'Gabaritou! Continue amanhã para manter a sequência.' : 'Muito bem! Você levou coisas novas daqui. Continue amanhã para manter a sequência.') + '</p>' +
+      '<p class="muted" style="margin:0 0 14px">' + (isLesson && !r.passed ? (r.right ? 'Você já fixou ' + r.right + ' e o que ficou volta amanhã para você rever, sem pressa. ' : 'Todo começo é assim: agora você já viu tudo uma vez, e as respostas voltam amanhã para você rever, sem pressa. ') + 'Para concluir a lição, o mínimo é ' + r.pass_mark + '%. Releia a dica e tente de novo quando quiser.' : r.unit_done ? 'Você terminou todas as lições da unidade! O desafio está liberado.' : r.right === r.total ? 'Gabaritou! Continue amanhã para manter a sequência.' : 'Muito bem! Você levou coisas novas daqui. Continue amanhã para manter a sequência.') + '</p>' +
       '<div class="course-stats" style="justify-content:center;margin-bottom:14px"><div class="cs"><b>+' + r.xp + '</b>pontos</div><div class="cs"><b>' + r.streak + '</b>' + (r.streak === 1 ? 'dia seguido' : 'dias seguidos') + '</div><div class="cs"><b>' + r.to_review + '</b>para rever amanhã</div></div>' +
       '<div class="btn-row" style="justify-content:center">' + actions + '</div></section>';
   }
