@@ -1,0 +1,69 @@
+<script>
+/* ============================================================
+   Conteúdo de estudo das lições do Curso (a parte que ensina, antes das perguntas).
+   Cada lição pode ter uma lista de blocos: o servidor entrega em course.lesson (campo study) e este arquivo desenha.
+   Tipos: p (parágrafo), h (subtítulo), list, steps, callout, table, compare, pairs, glossary, bars (gráfico de barras),
+   scale (escala com marcações), fig (imagem com crédito), map (mapa com pontos), video.
+   **negrito** funciona em qualquer texto. Imagens ficam em midia/ (fontes abertas, com crédito e licença em cada bloco).
+   ============================================================ */
+var CourseStudy = {
+  fmt: function (s) { return esc(s == null ? '' : s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); },
+  media: function (src) { return /^https?:/.test(src) ? src : (window.WSL_ASSETS || '') + 'midia/' + src; },
+  KINDS: { dica: 'Dica', atencao: 'Atenção', curiosidade: 'Curiosidade', lembrar: 'Para lembrar' },
+  block: function (b) {
+    var F = CourseStudy.fmt;
+    switch (b.t) {
+      case 'h': return '<h3 class="cs-h">' + F(b.x) + '</h3>';
+      case 'p': return '<p class="cs-p">' + F(b.x) + '</p>';
+      case 'list': return '<ul class="cs-list">' + (b.items || []).map(function (i) { return '<li>' + F(i) + '</li>'; }).join('') + '</ul>';
+      case 'steps': return '<ol class="cs-steps">' + (b.items || []).map(function (i) { return '<li>' + F(i) + '</li>'; }).join('') + '</ol>';
+      case 'callout': return '<div class="cs-callout ' + esc(b.kind || 'dica') + '"><b>' + esc(CourseStudy.KINDS[b.kind || 'dica'] || 'Dica') + '</b> ' + F(b.x) + '</div>';
+      case 'table': return '<div class="cs-table-wrap"><table class="cs-table"><thead><tr>' + (b.head || []).map(function (h) { return '<th>' + F(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        (b.rows || []).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + F(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (b.cap ? '<div class="cs-cap">' + F(b.cap) + '</div>' : '');
+      case 'compare': return '<div class="cs-compare">' + [b.a, b.b].map(function (c) {
+        c = c || {}; return '<div class="cs-col"><div class="cs-col-t">' + F(c.title) + '</div><ul class="cs-list">' + (c.items || []).map(function (i) { return '<li>' + F(i) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
+      case 'pairs': return '<div class="cs-pairs">' + (b.items || []).map(function (p) {
+        return '<div class="cs-pair"><div class="cs-pair-dish">' + F(p.dish) + '</div><div class="cs-pair-arrow" aria-hidden="true">+</div><div class="cs-pair-wine">' + F(p.drink) + '</div>' + (p.why ? '<div class="cs-pair-why">' + F(p.why) + '</div>' : '') + '</div>'; }).join('') + '</div>';
+      case 'glossary': return '<dl class="cs-gloss">' + (b.items || []).map(function (g) { return '<dt>' + F(g[0]) + '</dt><dd>' + F(g[1]) + '</dd>'; }).join('') + '</dl>';
+      case 'bars': {
+        var data = b.data || [], max = b.max || Math.max.apply(null, data.map(function (d) { return Number(d[1]) || 0; })) || 1;
+        return '<div class="cs-chart"><div class="cs-chart-t">' + F(b.title) + '</div>' + data.map(function (d) {
+          var v = Number(d[1]) || 0;
+          return '<div class="cs-bar"><div class="cs-bar-l">' + F(d[0]) + '</div><div class="cs-bar-track"><div class="cs-bar-fill" style="width:' + Math.max(2, Math.min(100, v / max * 100)).toFixed(1) + '%"></div></div><div class="cs-bar-v">' + esc(String(d[2] != null ? d[2] : v + (b.unit || ''))) + '</div></div>'; }).join('') +
+          (b.cap ? '<div class="cs-cap">' + F(b.cap) + '</div>' : '') + '</div>';
+      }
+      case 'scale': return '<div class="cs-chart"><div class="cs-chart-t">' + F(b.title) + '</div><div class="cs-scale"><div class="cs-scale-track"></div>' + (b.marks || []).map(function (m) {
+        return '<div class="cs-mark" style="left:' + Math.max(0, Math.min(100, Number(m[1]) || 0)) + '%"><span class="cs-dot"></span><span class="cs-mark-l">' + F(m[0]) + '</span></div>'; }).join('') + '</div>' +
+        '<div class="cs-scale-ends"><span>' + F(b.left) + '</span><span>' + F(b.right) + '</span></div>' + (b.cap ? '<div class="cs-cap">' + F(b.cap) + '</div>' : '') + '</div>';
+      case 'fig': return '<figure class="cs-fig"><img loading="lazy" alt="' + esc(b.alt || '') + '" src="' + esc(CourseStudy.media(b.src)) + '"><figcaption>' + F(b.cap) +
+        (b.credit ? ' <span class="cs-credit">Imagem: ' + (b.url && /^https?:/.test(b.url) ? '<a href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.credit) + '</a>' : esc(b.credit)) + (b.lic ? ' · ' + esc(b.lic) : '') + '</span>' : '') + '</figcaption></figure>';
+      case 'map': return '<div class="cs-chart"><div class="cs-chart-t">' + F(b.title) + '</div><div class="cs-map" style="height:' + (Number(b.h) || 280) + 'px" data-pins="' + esc(JSON.stringify(b.pins || [])) + '"></div><ul class="cs-legend">' + (b.pins || []).map(function (p) { return '<li><b>' + esc(p.n) + '</b>' + (p.note ? ' — ' + esc(p.note) : '') + '</li>'; }).join('') + '</ul>' + (b.cap ? '<div class="cs-cap">' + F(b.cap) + '</div>' : '') + '</div>';
+      case 'video': return '<figure class="cs-fig"><video controls preload="none" playsinline' + (b.poster ? ' poster="' + esc(CourseStudy.media(b.poster)) + '"' : '') + ' src="' + esc(CourseStudy.media(b.src)) + '"></video><figcaption>' + F(b.cap) + '</figcaption></figure>';
+      default: return '';
+    }
+  },
+  render: function (blocks) {
+    if (!blocks || !blocks.length) return '';
+    return '<article class="cs-article">' + blocks.map(CourseStudy.block).join('') + '</article>';
+  },
+  /** Depois de inserir o HTML: desenha os mapas (Leaflet) dos blocos "map". */
+  mount: function (root) {
+    if (!root) return;
+    root.querySelectorAll('.cs-map').forEach(function (el) {
+      if (el.getAttribute('data-ready')) return;
+      el.setAttribute('data-ready', '1');
+      var pins = []; try { pins = JSON.parse(el.getAttribute('data-pins') || '[]'); } catch (e) { pins = []; }
+      var map = MapUI.create(el); if (!map || !pins.length) return;
+      var pts = [];
+      pins.forEach(function (p) {
+        if (typeof p.lat !== 'number' || typeof p.lon !== 'number') return;
+        pts.push([p.lat, p.lon]);
+        L.circleMarker([p.lat, p.lon], { radius: 7, color: MapUI.color(), weight: 2, fillColor: MapUI.color(), fillOpacity: .75 }).addTo(map)
+          .bindTooltip(p.n + (p.note ? ' — ' + p.note : ''), { permanent: pins.length <= 6, direction: 'top', offset: [0, -6] });
+      });
+      if (pts.length === 1) map.setView(pts[0], 7); else if (pts.length) map.fitBounds(pts, { padding: [28, 28], maxZoom: 7 });
+      setTimeout(function () { map.invalidateSize(); }, 150);
+    });
+  }
+};
+</script>

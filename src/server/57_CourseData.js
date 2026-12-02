@@ -18,6 +18,10 @@ var CourseKit = {
     units.forEach(function (u) { u.lessons.forEach(function (l) { l.unit = u.id; l.questions.forEach(function (q, i) { q.id = l.id + '-' + (i + 1); }); }); });
     return units;
   },
+  /** Conteúdo de estudo (parte que ensina) por lição: CourseKit.study({ 'cer-1': [bloco, ...] }). Tipos de bloco: ver client/course_study.html. */
+  _study: {},
+  study: function (map) { Object.keys(map).forEach(function (k) { CourseKit._study[k] = map[k]; }); },
+  studyFor: function (id) { return CourseKit._study[id] || []; },
   add: function (units) { Array.prototype.push.apply(COURSE_UNITS, CourseKit.finalize(units)); }
 };
 

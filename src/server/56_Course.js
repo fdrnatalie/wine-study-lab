@@ -61,7 +61,7 @@ var Course = (function () {
         var status = done ? 'done' : (prev ? 'open' : 'locked');
         if (done) doneCount++;
         prev = done;
-        return { id: l.id, title: l.title, level: l.level, questions: l.questions.length, status: status, best_score: p ? p.best_score : null };
+        return { id: l.id, title: l.title, level: l.level, questions: l.questions.length, study: CourseKit.studyFor(l.id).length > 0, status: status, best_score: p ? p.best_score : null };
       });
       var allDone = doneCount === u.lessons.length;
       var wrongInUnit = reviews.filter(function (r) { return r.question_id.indexOf(u.lessons[0].id.split('-')[0] + '-') === 0; }).length;
@@ -77,7 +77,7 @@ var Course = (function () {
     if (!f) throw new Error('Lição não encontrada.');
     var prog = Util.indexBy(Repo.all('course_progress'), 'lesson_id');
     if (f.index > 0 && !(prog[f.unit.lessons[f.index - 1].id] || {}).completed_day) throw new Error('Conclua a lição anterior primeiro.');
-    return { id: f.lesson.id, title: f.lesson.title, unit: f.unit.title, level: f.lesson.level, tip: f.lesson.tip, href: regionHref_(f.unit), questions: f.lesson.questions };
+    return { id: f.lesson.id, title: f.lesson.title, unit: f.unit.title, level: f.lesson.level, tip: f.lesson.tip, study: CourseKit.studyFor(f.lesson.id), href: regionHref_(f.unit), questions: f.lesson.questions };
   }
 
   /** Desafio da unidade: 10 perguntas, dando prioridade às que você errou. */

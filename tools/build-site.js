@@ -67,4 +67,14 @@ if (fs.existsSync(photosDir)) {
   };
   fs.readdirSync(photosDir).filter((f) => /\.(jpe?g|png)$/i.test(f)).forEach((f) => copyRetry(path.join(photosDir, f), path.join(out, 'uvas', f)));
 }
+// Mídia do Curso (imagens/vídeos de fontes abertas, com crédito em cada bloco de estudo).
+const mediaDir = path.join(src, 'media');
+if (fs.existsSync(mediaDir)) {
+  const walk = (d, rel) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
+    const from = path.join(d, e.name), to = path.join(out, 'midia', rel, e.name);
+    if (e.isDirectory()) walk(from, path.join(rel, e.name));
+    else if (/\.(jpe?g|png|webp|svg|mp4|webm)$/i.test(e.name)) { fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); }
+  });
+  walk(mediaDir, '');
+}
 console.log('build/site: index.html (' + Math.round(app.length / 1024) + ' KB), jogo.html, demo/');

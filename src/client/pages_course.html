@@ -38,7 +38,7 @@ Pages.course = {
           var open = l.status !== 'locked';
           html += '<' + (open ? 'a href="#/curso/licao/' + esc(l.id) + '"' : 'div') + ' class="course-node ' + l.status + '"><span class="dot">' + (l.status === 'done' ? '✓' : i + 1) + '</span>' +
             '<span class="txt"><span class="nm">' + esc(l.title) + '</span><span class="sub">' + (l.status === 'done' ? 'Concluída' + (l.best_score !== null ? ' · melhor nota ' + l.best_score + '%' : '') : l.status === 'open' ? plural(l.questions, 'pergunta', 'perguntas') : 'Bloqueada') +
-            ' · <span class="course-lv">' + esc(CourseUI.LEVEL[l.level] || '') + '</span></span></span></' + (open ? 'a' : 'div') + '>';
+            (l.study ? ' · com estudo' : '') + ' · <span class="course-lv">' + esc(CourseUI.LEVEL[l.level] || '') + '</span></span></span></' + (open ? 'a' : 'div') + '>';
         });
         var ch = u.challenge;
         html += '<' + (ch.status === 'open' ? 'a href="#/curso/desafio/' + esc(u.id) + '"' : 'div') + ' class="course-node ' + (ch.status === 'open' ? 'open' : 'locked') + '"><span class="dot">★</span><span class="txt"><span class="nm">Desafio da unidade</span><span class="sub">' +
@@ -74,7 +74,7 @@ var CourseRun = {
   box: function () { return document.getElementById('crun'); },
   top: function () {
     var S = CourseRun.S(), n = S.lesson.questions.length;
-    return '<div class="course-top"><a href="#/curso" class="muted small">← Sair</a><span class="small muted">' + esc(S.lesson.title) + (S.lesson.level ? ' · ' + esc(CourseUI.LEVEL[S.lesson.level] || '') : '') + '</span></div>' +
+    return '<div class="course-top"><a href="#/curso" class="muted small">← Sair</a>' + (S.lesson.study && S.lesson.study.length && S.i >= 0 ? '<button class="btn small" data-action="c-reread">Reler a lição</button>' : '') + '<span class="small muted">' + esc(S.lesson.title) + (S.lesson.level ? ' · ' + esc(CourseUI.LEVEL[S.lesson.level] || '') : '') + '</span></div>' +
       Components.meter(Math.round(Math.max(S.i, 0) / n * 100));
   },
   draw: function () {
@@ -88,10 +88,11 @@ var CourseRun = {
       return;
     }
     if (S.i < 0) {
-      box.innerHTML = CourseRun.top() + '<section class="panel" style="margin-top:14px"><div class="eyebrow">Antes de começar</div><h2 class="serif" style="margin:6px 0 10px">' + esc(S.lesson.title) + '</h2>' +
-        (S.lesson.tip ? '<div class="course-tip">' + esc(S.lesson.tip) + '</div>' : '') +
+      box.innerHTML = CourseRun.top() + '<section class="panel" style="margin-top:14px"><div class="eyebrow">' + (S.lesson.study && S.lesson.study.length ? 'Estude primeiro' : 'Antes de começar') + '</div><h2 class="serif" style="margin:6px 0 10px">' + esc(S.lesson.title) + '</h2>' +
+        (S.lesson.tip ? '<div class="course-tip">' + esc(S.lesson.tip) + '</div>' : '') + CourseStudy.render(S.lesson.study) +
         '<p class="small muted">' + plural(S.lesson.questions.length, 'pergunta', 'perguntas') + '. Errar não tira nada: a pergunta errada volta amanhã para você fixar.</p>' +
-        '<div class="btn-row"><button class="btn primary" data-action="c-start">Começar</button></div></section>';
+        '<div class="btn-row"><button class="btn primary" data-action="c-start">' + (S.lesson.study && S.lesson.study.length ? 'Pronto, vamos às perguntas' : 'Começar') + '</button></div></section>';
+      CourseStudy.mount(box);
       return;
     }
     var q = S.lesson.questions[S.i];
@@ -112,7 +113,7 @@ var CourseRun = {
       S.q.next = 0;
       body = '<div id="co-slots"></div><div id="co-pool" class="course-pool">' + S.q.pool.map(function (t, i) { return '<button class="course-opt" data-action="c-ord" data-i="' + i + '">' + esc(t) + '</button>'; }).join('') + '</div>';
     }
-    box.innerHTML = CourseRun.top() + '<section class="panel" style="margin-top:14px"><div class="eyebrow">' + (S.practice ? 'Para fixar · ' : 'Pergunta ') + (S.i + 1) + ' de ' + S.lesson.questions.length + '</div>' +
+    box.innerHTML = CourseRun.top() + '<div id="creread"></div><section class="panel" style="margin-top:14px"><div class="eyebrow">' + (S.practice ? 'Para fixar · ' : 'Pergunta ') + (S.i + 1) + ' de ' + S.lesson.questions.length + '</div>' +
       '<h2 class="serif" style="margin:8px 0 14px;font-size:1.5rem;line-height:1.2">' + esc(q.q) + '</h2>' + (q.t === 'order' ? '<p class="small muted" style="margin:-8px 0 12px">Toque nos itens na ordem certa.</p>' : '') + body + '<div id="cfb"></div></section>';
   },
   feedback: function (ok) {
@@ -147,6 +148,12 @@ var CourseRun = {
 function courseActions() {
   return {
     'c-practice': function () { var S = CourseRun.S(); S.i = 0; CourseRun.draw(); },
+    'c-reread': function () {
+      var S = CourseRun.S(), el = document.getElementById('creread'); if (!el) return;
+      if (el.innerHTML) { el.innerHTML = ''; return; }
+      el.innerHTML = '<section class="panel cs-reread"><div class="eyebrow">' + esc(S.lesson.title) + '</div>' + CourseStudy.render(S.lesson.study) + '</section>';
+      CourseStudy.mount(el);
+    },
     'c-start': function () { var S = CourseRun.S(); S.i = 0; CourseRun.draw(); },
     'c-pick': function (btn) {
       var S = CourseRun.S(); if (S.q.answered) return;
