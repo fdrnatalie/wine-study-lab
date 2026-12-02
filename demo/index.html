@@ -428,11 +428,17 @@ a.course-node:hover { background: var(--paper-2); }
 .course-opt:hover:not(:disabled) { border-color: var(--wine); }
 .course-opt.sel { border-color: var(--wine); background: var(--wine-soft); }
 .course-opt.right { border-color: var(--hit); background: var(--hit-soft); color: var(--hit); }
-.course-opt.wrong { border-color: var(--miss); background: var(--miss-soft); color: var(--miss); }
+.course-opt.wrong { border-color: var(--gold); background: var(--gold-soft); color: var(--ink); }
+.course-opt.wrong.shake { animation: course-nudge .35s ease; }
+@keyframes course-nudge { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .course-opt.wrong.shake { animation: none; } }
 .course-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .course-fb { margin-top: 12px; padding: 12px 14px; border-radius: 8px; line-height: 1.45; }
 .course-fb.ok { background: var(--hit-soft); color: var(--hit); }
-.course-fb.no { background: var(--miss-soft); color: var(--miss); }
+.course-fb.no { background: var(--gold-soft); color: var(--ink); border-left: 4px solid var(--gold); }
+.course-fb b { display: block; margin-bottom: 2px; }
+.course-fb .ans { display: block; margin-top: 6px; font-weight: 600; }
+.course-cheer { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; background: var(--wine-soft); line-height: 1.5; text-align: left; }
 
 /* Busca ao escolher de uma lista */
 .combo { position: relative; }
@@ -31723,6 +31729,9 @@ var CourseUI = {
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   },
+  CHEERS: ['Certo!', 'Isso mesmo!', 'Muito bem!', 'Mandou bem!'],
+  NUDGES: ['Quase! Agora essa fica com você.', 'Tudo bem, é assim que se aprende. Olha só:', 'Boa tentativa! Essa a gente fixa já já.'],
+  pick: function (a) { return a[Math.floor(Math.random() * a.length)]; },
   statsHtml: function (st) {
     return '<div class="course-stats"><div class="cs"><b>' + (st.streak || 0) + '</b>' + (st.streak === 1 ? 'dia seguido' : 'dias seguidos') + '</div><div class="cs"><b>' + (st.xp || 0) + '</b>pontos</div></div>';
   }
@@ -31789,6 +31798,12 @@ var CourseRun = {
     var S = CourseRun.S(), box = CourseRun.box();
     if (!box) return;
     if (S.finished) return CourseRun.drawResult();
+    if (S.i === -2) {
+      box.innerHTML = CourseRun.top() + '<section class="panel" style="margin-top:14px"><div class="eyebrow">Mais uma rodadinha</div><h2 class="serif" style="margin:6px 0 10px">Vamos fixar o que ficou?</h2>' +
+        '<p class="muted">' + plural(S.lesson.questions.length, 'pergunta', 'perguntas') + ' que você acabou de ver, de novo e sem pressão. Essa rodada é só para fixar: o que você errou lá atrás continua agendado para a revisão.</p>' +
+        '<div class="btn-row"><button class="btn primary" data-action="c-practice">Vamos lá</button></div></section>';
+      return;
+    }
     if (S.i < 0) {
       box.innerHTML = CourseRun.top() + '<section class="panel" style="margin-top:14px"><div class="eyebrow">Antes de começar</div><h2 class="serif" style="margin:6px 0 10px">' + esc(S.lesson.title) + '</h2>' +
         (S.lesson.tip ? '<div class="course-tip">' + esc(S.lesson.tip) + '</div>' : '') +
@@ -31814,16 +31829,22 @@ var CourseRun = {
       S.q.next = 0;
       body = '<div id="co-slots"></div><div id="co-pool" class="course-pool">' + S.q.pool.map(function (t, i) { return '<button class="course-opt" data-action="c-ord" data-i="' + i + '">' + esc(t) + '</button>'; }).join('') + '</div>';
     }
-    box.innerHTML = CourseRun.top() + '<section class="panel" style="margin-top:14px"><div class="eyebrow">Pergunta ' + (S.i + 1) + ' de ' + S.lesson.questions.length + '</div>' +
+    box.innerHTML = CourseRun.top() + '<section class="panel" style="margin-top:14px"><div class="eyebrow">' + (S.practice ? 'Para fixar · ' : 'Pergunta ') + (S.i + 1) + ' de ' + S.lesson.questions.length + '</div>' +
       '<h2 class="serif" style="margin:8px 0 14px;font-size:1.5rem;line-height:1.2">' + esc(q.q) + '</h2>' + (q.t === 'order' ? '<p class="small muted" style="margin:-8px 0 12px">Toque nos itens na ordem certa.</p>' : '') + body + '<div id="cfb"></div></section>';
   },
   feedback: function (ok) {
-    var S = CourseRun.S(), q = S.q.q;
+    var S = CourseRun.S(), q = S.q.q, good = ok && S.q.mistakes === 0;
     S.q.answered = true;
-    S.results.push({ id: q.id, ok: ok && S.q.mistakes === 0 });
+    S.results.push({ id: q.id, ok: good });
+    S.run = good ? (S.run || 0) + 1 : 0;
     var last = S.i + 1 >= S.lesson.questions.length;
-    document.getElementById('cfb').innerHTML = '<div class="course-fb ' + (S.results[S.results.length - 1].ok ? 'ok' : 'no') + '"><b>' + (S.results[S.results.length - 1].ok ? 'Certo!' : 'Quase. Essa volta para revisão.') + '</b> ' + esc(q.why || '') + '</div>' +
-      '<div class="btn-row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" data-action="c-next">' + (last ? 'Ver resultado' : 'Continuar') + '</button></div>';
+    var head = good
+      ? (S.practice ? 'Agora sim! Já está fixando.' : S.run >= 3 ? S.run + ' seguidas! Você está pegando o jeito.' : CourseUI.pick(CourseUI.CHEERS))
+      : (S.practice ? 'Sem problema: ela volta amanhã. Olha a resposta:' : CourseUI.pick(CourseUI.NUDGES));
+    var ans = !good && q.t === 'mc' ? '<span class="ans">Resposta: ' + esc(q.options[q.a]) + '</span>' : '';
+    var later = !good && !S.practice ? '<div class="small muted" style="margin-top:6px">Ela volta amanhã para você fixar, sem pressa.</div>' : '';
+    document.getElementById('cfb').innerHTML = '<div class="course-fb ' + (good ? 'ok' : 'no') + '"><b>' + head + '</b>' + esc(q.why || '') + ans + later + '</div>' +
+      '<div class="btn-row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" data-action="c-next">' + (last ? (S.practice ? 'Concluir' : 'Continuar') : 'Continuar') + '</button></div>';
   },
   drawResult: function () {
     var S = CourseRun.S(), r = S.finished, box = CourseRun.box();
@@ -31834,21 +31855,22 @@ var CourseRun = {
     else actions = '<a class="btn primary" href="#/curso">Voltar à trilha</a>';
     box.innerHTML = '<section class="panel" style="text-align:center;margin-top:14px"><div class="eyebrow">' + (isLesson ? (r.passed ? 'Lição concluída' : 'Quase lá') : esc(S.lesson.title)) + '</div>' +
       '<div class="serif" style="font-size:3.2rem;line-height:1.1;margin:8px 0">' + r.right + '<small style="font-size:1.4rem;color:var(--muted)">/' + r.total + '</small></div>' +
-      '<p class="muted" style="margin:0 0 14px">' + (isLesson && !r.passed ? 'Para concluir, acerte pelo menos ' + r.pass_mark + '%. Releia a dica e tente de novo.' : r.unit_done ? 'Você terminou todas as lições da unidade! O desafio está liberado.' : 'Boa! Continue amanhã para manter a sequência.') + '</p>' +
-      '<div class="course-stats" style="justify-content:center;margin-bottom:14px"><div class="cs"><b>+' + r.xp + '</b>pontos</div><div class="cs"><b>' + r.streak + '</b>' + (r.streak === 1 ? 'dia seguido' : 'dias seguidos') + '</div><div class="cs"><b>' + r.to_review + '</b>para revisar</div></div>' +
+      '<p class="muted" style="margin:0 0 14px">' + (isLesson && !r.passed ? 'Você já fixou ' + r.right + ' e o que ficou volta amanhã para você rever, sem pressa. Falta pouco: o mínimo para concluir é ' + r.pass_mark + '%. Releia a dica e tente de novo quando quiser.' : r.unit_done ? 'Você terminou todas as lições da unidade! O desafio está liberado.' : r.right === r.total ? 'Gabaritou! Continue amanhã para manter a sequência.' : 'Muito bem! Você levou coisas novas daqui. Continue amanhã para manter a sequência.') + '</p>' +
+      '<div class="course-stats" style="justify-content:center;margin-bottom:14px"><div class="cs"><b>+' + r.xp + '</b>pontos</div><div class="cs"><b>' + r.streak + '</b>' + (r.streak === 1 ? 'dia seguido' : 'dias seguidos') + '</div><div class="cs"><b>' + r.to_review + '</b>para rever amanhã</div></div>' +
       '<div class="btn-row" style="justify-content:center">' + actions + '</div></section>';
   }
 };
 
 function courseActions() {
   return {
+    'c-practice': function () { var S = CourseRun.S(); S.i = 0; CourseRun.draw(); },
     'c-start': function () { var S = CourseRun.S(); S.i = 0; CourseRun.draw(); },
     'c-pick': function (btn) {
       var S = CourseRun.S(); if (S.q.answered) return;
       var o = S.q.opts[Number(btn.getAttribute('data-k'))];
       var all = document.querySelectorAll('.course-opt');
       all.forEach(function (b, k) { b.disabled = true; if (S.q.opts[k].ok) b.classList.add('right'); });
-      if (!o.ok) { btn.classList.add('wrong'); S.q.mistakes++; }
+      if (!o.ok) { btn.classList.add('wrong', 'shake'); S.q.mistakes++; }
       CourseRun.feedback(o.ok);
     },
     'c-pl': function (btn) {
@@ -31868,7 +31890,7 @@ function courseActions() {
       } else {
         S.q.mistakes++; btn.classList.add('wrong');
         setTimeout(function () { btn.classList.remove('wrong'); }, 500);
-        UI.toast('Essa não combina. Tente de novo.', true);
+        UI.toast('Quase! Tente outra combinação.', true);
       }
     },
     'c-ord': function (btn) {
@@ -31878,12 +31900,21 @@ function courseActions() {
         S.q.next++; btn.style.display = 'none';
         document.getElementById('co-slots').insertAdjacentHTML('beforeend', '<div class="course-opt right">' + S.q.next + '. ' + esc(t) + '</div>');
         if (S.q.next === S.q.q.items.length) CourseRun.feedback(true);
-      } else { S.q.mistakes++; btn.classList.add('wrong'); setTimeout(function () { btn.classList.remove('wrong'); }, 500); UI.toast('Ainda não é essa. Pense na ordem.', true); }
+      } else { S.q.mistakes++; btn.classList.add('wrong'); setTimeout(function () { btn.classList.remove('wrong'); }, 500); UI.toast('Quase! Pense na ordem e tente de novo.', true); }
     },
     'c-next': function () {
       var S = CourseRun.S();
       S.i++;
       if (S.i < S.lesson.questions.length) return CourseRun.draw();
+      if (!S.practice && !S.practiceDone) {
+        var missed = S.lesson.questions.filter(function (q, k) { return S.results[k] && !S.results[k].ok; }).slice(0, 4);
+        if (missed.length) {
+          S.practiceDone = true; S.practice = true; S.mainResults = S.results; S.mainLesson = S.lesson;
+          S.lesson = Object.assign({}, S.lesson, { questions: missed }); S.results = []; S.run = 0; S.i = -2;
+          return CourseRun.draw();
+        }
+      }
+      if (S.practice) { S.results = S.mainResults; S.lesson = S.mainLesson; S.practice = false; }
       return API.call('course.finish', { lesson_id: S.lesson.id, results: S.results }).then(function (r) { S.finished = r; CourseRun.draw(); });
     },
     'c-retry': function () { /* o link recarrega a lição */ }
