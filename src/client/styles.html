@@ -419,11 +419,17 @@ a.course-node:hover { background: var(--paper-2); }
 .course-opt:hover:not(:disabled) { border-color: var(--wine); }
 .course-opt.sel { border-color: var(--wine); background: var(--wine-soft); }
 .course-opt.right { border-color: var(--hit); background: var(--hit-soft); color: var(--hit); }
-.course-opt.wrong { border-color: var(--miss); background: var(--miss-soft); color: var(--miss); }
+.course-opt.wrong { border-color: var(--gold); background: var(--gold-soft); color: var(--ink); }
+.course-opt.wrong.shake { animation: course-nudge .35s ease; }
+@keyframes course-nudge { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .course-opt.wrong.shake { animation: none; } }
 .course-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .course-fb { margin-top: 12px; padding: 12px 14px; border-radius: 8px; line-height: 1.45; }
 .course-fb.ok { background: var(--hit-soft); color: var(--hit); }
-.course-fb.no { background: var(--miss-soft); color: var(--miss); }
+.course-fb.no { background: var(--gold-soft); color: var(--ink); border-left: 4px solid var(--gold); }
+.course-fb b { display: block; margin-bottom: 2px; }
+.course-fb .ans { display: block; margin-top: 6px; font-weight: 600; }
+.course-cheer { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; background: var(--wine-soft); line-height: 1.5; text-align: left; }
 
 /* Busca ao escolher de uma lista */
 .combo { position: relative; }
